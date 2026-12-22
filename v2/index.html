@@ -1096,7 +1096,7 @@ function playIntro(){
  let W,H,sm,ppl=[],nodes=[],cx,cy,sp,nr,roofY,ax,ay,ptr=null,rip=[];
  const rnd=k=>{const h=Math.sin(k*12.9898+78.233)*43758.5453;return h-Math.floor(h)};
  const size=()=>{const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  sm=W<700;cx=W/2;cy=H*.5;nr=sm?29:36;sp=Math.min(W*.37,H*.27,270);ax=cx;ay=cy+sp*.42;
+  sm=W<700;cx=W/2;cy=H*.5;nr=sm?29:36;sp=Math.min(W*.33,H*.26,260);ax=cx;ay=cy+sp*.5;
   nodes=[0,1,2,3].map(i=>{const g=(-22-i*(136/3))*Math.PI/180;return{x:ax+sp*Math.cos(g),y:ay+sp*Math.sin(g)}});
   roofY=sp+nr*2;
   if(!ppl.length){const n=sm?60:90;for(let k=0;k<n;k++)ppl.push({hx:rnd(k),hy:rnd(k+500),g:k%4,a:rnd(k+900)*6.283,orb:rnd(k+1300),gold:k%7===0,d:rnd(k+1700),ox:0,oy:0,vx:0,vy:0})}
@@ -1143,7 +1143,7 @@ function playIntro(){
   // ripples from touch
   rip=rip.filter(r=>now-r.t<900);for(const r of rip){const k=(now-r.t)/900;x.globalAlpha=(1-k)*.5;x.lineWidth=1.5;x.strokeStyle='#A88B60';x.beginPath();x.arc(r.x,r.y,20+k*120,0,6.283);x.stroke()}
   // settle into the mark
-  const la=ez(cl((t-4.85)/.6));if(la>0&&logo.complete&&logo.naturalWidth){const lw=Math.min(W,H)*(sm?.34:.22)*(.75+.25*la),lh=lw*logo.naturalHeight/logo.naturalWidth;x.globalAlpha=la;x.drawImage(logo,cx-lw/2,cy-lh/2,lw,lh)}
+  const la=Math.max(R*.9,ez(cl((t-4.85)/.6)));if(la>0&&logo.complete&&logo.naturalWidth){const big=Math.min(W,H)*(sm?.34:.22),lw=lerp(sp*.55,big,S),lh=lw*logo.naturalHeight/logo.naturalWidth,ly=lerp(ay-sp*.42,cy,S);x.globalAlpha=la;x.drawImage(logo,cx-lw/2,ly-lh/2,lw,lh)}
   x.globalAlpha=1;
   prog.style.width=Math.min(100,t/DUR*100)+'%';
   if(t>=5.75&&!faded&&isNaN(freeze)){faded=true;el.classList.add('fade')}
