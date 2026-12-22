@@ -1083,7 +1083,7 @@ function playIntro(){
 /* ================= ROUTER ================= */
 function render(){
  const h=location.hash.slice(1);[route,arg]=h.split('/');arg=decodeURIComponent(arg||'');
- if(!S.role&&A.guest&&pages[route]){S.role=['org','pipeline','post'].includes(route)?'org':'ind';closeAgent()}
+ if(!S.role&&A.guest&&pages[route]){S.role=['org','services','pipeline','post'].includes(route)?'org':'ind';closeAgent()}
  const root=$('#root');
  if(!S.role){root.innerHTML=landing();initLanding();if(h.startsWith('s-')){const t=document.getElementById(h);t&&t.scrollIntoView()}return}
  if(!pages[route]){route=MENU[S.role][0][0]}
