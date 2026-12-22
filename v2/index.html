@@ -92,6 +92,9 @@ button.chip:hover{border-color:var(--gold);color:var(--txt)}
 .hero{position:relative;overflow:hidden;padding:64px 0 40px}
 .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:radial-gradient(600px 380px at 78% 30%,rgba(217,188,138,.28),transparent 70%),radial-gradient(500px 300px at 12% 70%,rgba(178,138,81,.12),transparent 70%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-grid>*{min-width:0}
+html,body{overflow-x:clip}
+.aisearch form{min-width:0}.aisearch .btn{flex:none}
 @media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:36px}}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);font-size:14px;color:var(--mut)}
 .pill b{background:var(--ink);color:var(--gold-l);font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600}
