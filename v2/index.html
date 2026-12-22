@@ -626,7 +626,8 @@ table.t td{padding:12px 10px;border-bottom:1px solid var(--line)}
 .flow li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
 .flow .fi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--gold-d);border:1px solid var(--line);margin-bottom:4px}
 .flow b{font-family:var(--fh);font-size:13px}.flow small{color:var(--mut);font-size:11.5px}
-footer.site{padding:36px 0 130px}
+footer.site{padding:36px 0 130px}footer.site .brand img{width:76px}
+@media(max-width:560px){.welcome{grid-template-columns:1fr auto;gap:12px}.welcome .ring{--sz:66px}.welcome .ring>span{font-size:12px}}
 @media(max-width:700px){
  .hero{padding-top:22px}
  .agentbox{padding:10px;border-radius:18px}
@@ -734,11 +735,11 @@ const ROLES={
 const STAGES=['تم الإرسال','قيد المراجعة','مقابلة','العرض'];
 const jobs=[
  {id:1,t:'أخصائي موارد بشرية',c:'شركة الواحة',l:'الرياض',type:'دوام كامل',f:'الموارد البشرية',exp:2,q:'بكالوريوس إدارة أعمال',sk:['التوظيف','أنظمة العمل','Excel'],sal:[9000,12000],ago:'قبل يومين',mode:'حضوري',ap:34},
- {id:2,t:'محلل بيانات',c:'مؤسسة المدار',l:'جدة',type:'دوام كامل',f:'التقنية',exp:1,q:'بكالوريوس حاسب أو إحصاء',sk:['SQL','Excel','Power BI'],sal:[11000,15000],ago:'قبل 5 ساعات',mode:'هجين',ap:58},
+ {id:2,t:'محلل بيانات',c:'مؤسسة المدار',l:'جدة',type:'دوام كامل',f:'التقنية',exp:1,q:'بكالوريوس حاسب أو إحصاء',sk:['SQL','Excel','Power BI'],sal:[11000,15000],ago:'قبل ٥ ساعات',mode:'هجين',ap:58},
  {id:3,t:'منسق تدريب',c:'مركز النخيل',l:'الدمام',type:'دوام جزئي',f:'التدريب',exp:0,q:'دبلوم فأعلى',sk:['التنظيم','التواصل'],sal:[5000,7000],ago:'اليوم',mode:'حضوري',ap:12},
- {id:4,t:'مصمم تجربة مستخدم',c:'استوديو سدرة',l:'عن بُعد',type:'عن بُعد',f:'التقنية',exp:2,q:'معرض أعمال',sk:['Figma','بحث المستخدم'],sal:[12000,16000],ago:'قبل 3 أيام',mode:'عن بُعد',ap:71},
+ {id:4,t:'مصمم تجربة مستخدم',c:'استوديو سدرة',l:'عن بُعد',type:'عن بُعد',f:'التقنية',exp:2,q:'معرض أعمال',sk:['Figma','بحث المستخدم'],sal:[12000,16000],ago:'قبل ٣ أيام',mode:'عن بُعد',ap:71},
  {id:5,t:'محاسب',c:'شركة الواحة',l:'الرياض',type:'دوام كامل',f:'المالية',exp:3,q:'بكالوريوس محاسبة',sk:['المحاسبة','Excel'],sal:[8000,11000],ago:'قبل أسبوع',mode:'حضوري',ap:40},
- {id:6,t:'أخصائي استقطاب مواهب',c:'مجموعة رواء',l:'الرياض',type:'دوام كامل',f:'الموارد البشرية',exp:1,q:'بكالوريوس',sk:['التوظيف','المقابلات','التواصل'],sal:[10000,13000],ago:'قبل 8 ساعات',mode:'هجين',ap:22},
+ {id:6,t:'أخصائي استقطاب مواهب',c:'مجموعة رواء',l:'الرياض',type:'دوام كامل',f:'الموارد البشرية',exp:1,q:'بكالوريوس',sk:['التوظيف','المقابلات','التواصل'],sal:[10000,13000],ago:'قبل ٨ ساعات',mode:'هجين',ap:22},
 ];
 const S={role:null,saved:new Set(),apps:{2:1},me:{skills:['التوظيف','Excel','التواصل'],f:'الموارد البشرية',exp:1,q:'بكالوريوس إدارة أعمال',cv:false},
  bookings:[],courses:[{t:'أساسيات الموارد البشرية',mode:'حضوري',len:'3 أيام',tr:'أ. منى الشهري',seats:20,left:8,mine:true,p:2},{t:'تحليل البيانات باستخدام Excel',mode:'افتراضي',len:'أسبوعان',tr:'أ. تركي الدوسري',seats:30,left:12,mine:false,p:0},{t:'مهارات المقابلة الوظيفية',mode:'افتراضي',len:'يوم واحد',tr:'أ. هند المالكي',seats:40,left:19,mine:false,p:0}],
@@ -759,6 +760,7 @@ const advisors=['أ. هند المالكي','أ. فهد القرني'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>n.toLocaleString('ar-SA');
+const jobN=n=>n===1?'وظيفة وحدة':n===2?'وظيفتين':n<=10?nf(n)+' وظائف':nf(n)+' وظيفة';
 const empN=n=>n===1?'موظف واحد':n===2?'موظفَين':n<=10?nf(n)+' موظفين':nf(n)+' موظفًا';
 const reqN=n=>n===1?'طلب جديد':n===2?'طلبين جديدين':n<=10?nf(n)+' طلبات جديدة':nf(n)+' طلب جديد';
 const sar=([a,b])=>`${nf(a)} – ${nf(b)} ر.س`;
@@ -940,7 +942,7 @@ home(){
  const strength=S.me.cv?92:68;
  return `<div class="g g-main">
  <div class="g">
-  <div class="card welcome"><div><h1>هلا سارة، حيّاك</h1><p>عندك ${nf(ranked.filter(j=>match(j).score>=75).length)} وظائف تطابق ملفك بنسبة عالية، وطلب واحد قيد المراجعة.</p>
+  <div class="card welcome"><div><h1>هلا سارة، حيّاك</h1><p>عندك ${jobN(ranked.filter(j=>match(j).score>=75).length)} تطابق ملفك بنسبة عالية، وطلب واحد قيد المراجعة.</p>
    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-gold btn-sm" href="#jobs">شوف الترشيحات</a>${S.me.cv?'':`<a class="btn btn-ghost btn-sm" href="#profile">${ic('upload','sm')}ارفع سيرتك</a>`}</div></div>
    <div style="text-align:center">${ring(strength,92,'اكتمال')}<small style="display:block;color:var(--mut);margin-top:6px;font-size:11px">قوة الملف</small></div></div>
   ${spaceCard('ind','كل اللي يخصك')}
