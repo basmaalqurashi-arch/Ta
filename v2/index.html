@@ -309,7 +309,7 @@ footer.site .brand img{width:120px;height:auto}
 
 /* ========== APP SHELL ========== */
 body.app{background:var(--soft)}
-.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.shell>*{min-width:0}
 .side{position:sticky;top:0;height:100vh;background:#fff;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:6px}
 .side .brand{padding:4px 8px 16px}
 .side nav{display:grid;gap:2px}
@@ -334,7 +334,7 @@ main.view.enter{animation:viewIn .35s var(--ease)}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
 .bnav{display:none}
 @media(max-width:960px){
-  .shell{grid-template-columns:1fr}
+  .shell{grid-template-columns:minmax(0,1fr)}
   .side{display:none}
   .topbar .in{padding-inline:16px;height:62px}
   .mob-brand{display:flex}
