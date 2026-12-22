@@ -645,6 +645,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const nf=n=>n.toLocaleString('ar-SA');
 const sar=([a,b])=>`${nf(a)} – ${nf(b)} ر.س`;
 const initials=s=>s.trim()[0];
+const ini=n=>n.split(' ').pop().replace(/^ال/,'')[0];
+const yrs=n=>n===1?'سنة':n===2?'سنتين':nf(n)+' سنوات';
 let tt;function toast(m,i='check'){const t=$('#toast');t.innerHTML=ic(i)+esc(m);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
 function notify(m){S.notes.unshift(m);S.unread++;toast(m,'bell');const b=$('#nb');if(b){b.textContent=S.unread;b.hidden=false}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -658,11 +660,11 @@ function match(j){
  const score=Math.round(skill*.5+field*.3+exp*.2);
  const why=[];have.length&&why.push([1,`عندك ${have.join('، ')} المطلوبة في الإعلان`]);
  j.f===S.me.f&&why.push([1,`في مجال اهتمامك: ${j.f}`]);
- S.me.exp>=j.exp?why.push([1,`خبرتك تكفي (المطلوب ${j.exp?j.exp+' سنة':'بدون خبرة'})`]):why.push([0,`يطلبون ${j.exp} سنوات خبرة وعندك ${S.me.exp}`]);
+ S.me.exp>=j.exp?why.push([1,`خبرتك تكفي (المطلوب ${j.exp?yrs(j.exp):'بدون خبرة'})`]):why.push([0,`يطلبون خبرة ${yrs(j.exp)} وعندك ${S.me.exp?yrs(S.me.exp):'بدون خبرة'}`]);
  miss.length&&why.push([0,`ينقصك: ${miss.join('، ')}`]);
  return {score,skill,field,exp,why,miss};
 }
-const ring=(p,sz,lbl='تطابق')=>`<div class="ring" style="--p:${p};${sz?'--sz:'+sz+'px':''}" role="img" aria-label="${lbl} ${p}%"><span>${p}%<small>${lbl}</small></span></div>`;
+const ring=(p,sz,lbl='تطابق')=>`<div class="ring" style="--p:${p};${sz?'--sz:'+sz+'px':''}" role="img" aria-label="${lbl} ${p}%"><span>${nf(p)}٪<small>${lbl}</small></span></div>`;
 
 /* ================= LANDING ================= */
 function landing(){
@@ -699,7 +701,7 @@ function landing(){
  </div>
 </div></section>
 
-<div class="strip" aria-label="جهات تجريبية"><div class="row">${[...Array(2)].flatMap(()=>['شركة الواحة','مؤسسة المدار','مركز النخيل','استوديو سدرة','مجموعة رواء','بيت الخبرة','أكاديمية الأثر','شركة سنام']).map(n=>`<span><i>${n.split(' ').pop()[0]}</i>${n}</span>`).join('')}</div></div>
+<div class="strip" aria-label="جهات تجريبية"><div class="row">${[...Array(2)].flatMap(()=>['شركة الواحة','مؤسسة المدار','مركز النخيل','استوديو سدرة','مجموعة رواء','بيت الخبرة','أكاديمية الأثر','شركة سنام']).map(n=>`<span><i>${ini(n)}</i>${n}</span>`).join('')}</div></div>
 
 <section class="sec" id="s-aud"><div class="wrap">
  <div class="shead rv"><span class="eyebrow">منصة وحدة لأربع فئات</span><h2>كل واحد يشوف اللي يهمه</h2><p>اختر فئتك وشوف وش تقدم لك تعاونية.</p></div>
@@ -831,24 +833,24 @@ function dock(role,menu){
 const ph=(t,p,a='')=>`<div class="ph"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div>${a}</div>`;
 const kpi=(i,v,l,d='')=>`<div class="card kpi"><div class="k"><span class="ki">${ic(i)}</span>${d?`<span class="d">${ic('trend','sm')}${d}</span>`:''}</div><b>${v}</b><small>${l}</small></div>`;
 function jobRow(j,cur){const m=match(j);return `<div class="job" role="button" tabindex="0" data-a="open" data-v="${j.id}" ${cur?'aria-current="true"':''}>
- <span class="logo-sq">${j.c.split(' ').pop()[0]}</span>
+ <span class="logo-sq">${ini(j.c)}</span>
  <div><h3>${j.t}</h3><div class="meta"><span>${ic('building','sm')}${j.c}</span><span>${ic('pin','sm')}${j.l}</span><span>${ic('money','sm')}${sar(j.sal)}</span></div>
   <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${S.apps[j.id]!=null?`<span class="tag ok">${ic('check','sm')}قدّمت</span>`:''}<span class="tag">${j.mode}</span><span class="tag">${j.ago}</span></div></div>
  <div style="display:flex;flex-direction:column;align-items:center;gap:4px">${ring(m.score,54)}<button class="save" data-a="save" data-v="${j.id}" aria-pressed="${S.saved.has(j.id)}" aria-label="حفظ الوظيفة">${ic('bookmark','sm')}</button></div></div>`}
 function jobDetail(j){
  const m=match(j),applied=S.apps[j.id]!=null;
  return `<div class="card detail" aria-live="polite">
- <div class="mc-head"><span class="logo-sq" style="width:54px;height:54px">${j.c.split(' ').pop()[0]}</span><div><h2>${j.t}</h2><small style="color:var(--mut)">${j.c} · ${j.l} · ${j.ago}</small></div></div>
+ <div class="mc-head"><span class="logo-sq" style="width:54px;height:54px">${ini(j.c)}</span><div><h2>${j.t}</h2><small style="color:var(--mut)">${j.c} · ${j.l} · ${j.ago}</small></div></div>
  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px"><span class="tag">${j.type}</span><span class="tag">${j.mode}</span><span class="tag ok">${ic('shield','sm')}جهة موثّقة</span><span class="tag">${ic('users','sm')}${nf(j.ap)} متقدم</span></div>
  <div class="sal">${ic('money','lg')}<div><small style="color:var(--mut)">نطاق الراتب الشهري</small><br><b>${sar(j.sal)}</b></div></div>
  <hr class="s">
  <div style="display:flex;gap:16px;align-items:center">${ring(m.score,84)}<div><h3 style="font-size:16px;display:flex;gap:6px;align-items:center">${ic('spark','sm')}ليش هذي الوظيفة لك؟</h3><p style="color:var(--mut);font-size:14px">التطابق محسوب من مهاراتك ومجالك وخبرتك.</p></div></div>
- <div class="breakdown">${[['المهارات',m.skill],['المجال',m.field],['الخبرة',m.exp]].map(([l,v])=>`<div class="bd">${l}<span class="t"><i style="--w:${v}%"></i></span>${v}%</div>`).join('')}</div>
+ <div class="breakdown">${[['المهارات',m.skill],['المجال',m.field],['الخبرة',m.exp]].map(([l,v])=>`<div class="bd">${l}<span class="t"><i style="--w:${v}%"></i></span>${nf(v)}٪</div>`).join('')}</div>
  <div class="why" style="border-top:0"><ul>${m.why.map(([y,t])=>`<li>${ic(y?'check':'alert','sm '+(y?'y':'n'))}<span>${t}</span></li>`).join('')}</ul></div>
  ${m.miss.length?`<div class="aitip" style="margin-top:12px">${ic('cap')}<div><b>سد الفجوة</b><p>دورة «تحليل البيانات باستخدام Excel» أو استشارة وظيفية ممكن ترفع تطابقك.</p></div></div>`:''}
  <hr class="s">
  <h3 style="font-size:16px">عن الوظيفة</h3><p style="color:var(--mut);margin-top:6px">المساهمة في أعمال فريق ${j.f} ضمن مهام ${j.t}، ورفع تقارير دورية للإدارة.</p>
- <dl class="dl"><dt>المؤهل</dt><dd>${j.q}</dd><dt>الخبرة</dt><dd>${j.exp?j.exp+' سنة':'بدون خبرة'}</dd><dt>المهارات</dt><dd>${j.sk.map(s=>`<span class="tag ${S.me.skills.includes(s)?'ok':''}">${s}</span>`).join(' ')}</dd></dl>
+ <dl class="dl"><dt>المؤهل</dt><dd>${j.q}</dd><dt>الخبرة</dt><dd>${j.exp?yrs(j.exp):'بدون خبرة'}</dd><dt>المهارات</dt><dd>${j.sk.map(s=>`<span class="tag ${S.me.skills.includes(s)?'ok':''}">${s}</span>`).join(' ')}</dd></dl>
  <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">${applied?`<span class="btn btn-ghost" style="pointer-events:none">${ic('check','sm')}قدّمت على الوظيفة</span><a class="btn btn-text" href="#apps">تابع الطلب</a>`:`<button class="btn btn-pri" data-a="apply" data-v="${j.id}">قدّم الآن</button><button class="btn btn-ghost" data-a="agentApply" data-v="${j.id}">${ic('spark','sm')}خلّ الوكيل يقدّم</button>`}<button class="save" data-a="save" data-v="${j.id}" aria-pressed="${S.saved.has(j.id)}" aria-label="حفظ الوظيفة">${ic('bookmark')}</button></div>
  </div>`}
 
@@ -877,7 +879,7 @@ jobs(){
 job(){return pages.jobs()},
 apps(){
  const e=Object.entries(S.apps);
- return ph('طلباتي','تابع كل طلب لين يوصلك العرض.')+(e.length?`<div class="trk">${e.map(([id,s])=>{const j=jobs.find(x=>x.id==id);return `<div class="ti-row"><span class="logo-sq">${j.c.split(' ').pop()[0]}</span><div><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>${j.t}</b><div style="color:var(--mut);font-size:14px">${j.c} · ${j.l}</div></div><span class="tag ${s>=2?'ok':'info'}">${STAGES[s]}</span></div>
+ return ph('طلباتي','تابع كل طلب لين يوصلك العرض.')+(e.length?`<div class="trk">${e.map(([id,s])=>{const j=jobs.find(x=>x.id==id);return `<div class="ti-row"><span class="logo-sq">${ini(j.c)}</span><div><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>${j.t}</b><div style="color:var(--mut);font-size:14px">${j.c} · ${j.l}</div></div><span class="tag ${s>=2?'ok':'info'}">${STAGES[s]}</span></div>
  <div class="tl">${STAGES.map((n,i)=>`<span class="s ${i<=s?'on':''} ${i==s?'cur':''}">${n}</span>`).join('')}</div>
  <div class="next">${ic('clock','sm')}${['المنشأة استلمت طلبك','المنشأة تراجع ملفك، عادة خلال ٣ أيام','جهّز نفسك للمقابلة. جرّب المقابلة التجريبية','مبروك! راجع العرض'][s]}</div>
  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" data-a="open" data-v="${j.id}">عرض الوظيفة</button>${s<3?`<button class="btn btn-text btn-sm" data-a="adv" data-v="${j.id}">${ic('zap','sm')}محاكاة التقدم</button>`:''}</div></div></div>`}).join('')}</div>`:`<div class="card empty">${ic('clip')}<p>ما قدّمت على أي وظيفة بعد.</p><a class="btn btn-pri" href="#jobs" style="margin-top:12px">تصفح الوظائف</a></div>`)},
