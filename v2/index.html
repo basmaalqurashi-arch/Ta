@@ -728,6 +728,24 @@ mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:li
 .jcard{min-width:0;max-width:100%;overflow:hidden}.jcard .jrny{max-width:100%}
 @media(max-width:800px){.jrny{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.jrny li{flex:0 0 118px;scroll-snap-align:start}}
 html{scroll-padding-bottom:120px}
+
+.swipe{position:relative;flex:1 1 220px;max-width:320px;height:46px;border-radius:999px;background:var(--ink);color:var(--gold-l);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer;outline-offset:3px}
+.swipe:focus-visible{outline:2px solid var(--gold)}
+.swipe .sw-fill{position:absolute;inset-block:0;inset-inline-start:0;width:44px;background:linear-gradient(90deg,rgba(168,139,96,.15),rgba(168,139,96,.45));border-radius:999px;transition:width .25s var(--ease)}
+.swipe .sw-txt{position:absolute;inset:0;display:grid;place-items:center;padding-inline:52px 14px;font-size:12px;font-family:var(--fh);letter-spacing:.2px;opacity:calc(1 - var(--p,0)*1.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swipe .sw-txt{background:linear-gradient(90deg,var(--gold-l) 0 40%,#fff 50%,var(--gold-l) 60% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:swShine 2.6s linear infinite}
+.swipe .sw-knob{position:absolute;top:4px;inset-inline-start:4px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold-l),var(--gold));color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .3s var(--ease);cursor:grab;touch-action:none}
+.swipe.drag .sw-knob,.swipe.drag .sw-fill{transition:none}.swipe.drag .sw-knob{cursor:grabbing}
+.swipe.ok .sw-txt{opacity:0}.swipe.ok{background:var(--ink2)}
+.swipe.nudge .sw-knob{animation:swNudge .6s var(--ease)}
+@keyframes swShine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes swNudge{30%{transform:translateX(-22px)}60%{transform:translateX(-6px)}}
+.rcpt{margin-top:12px;overflow:hidden;border-radius:4px 4px 14px 14px}
+.rcpt .rc-in{background:#FBF8F2;border:1px solid var(--line);border-top:2px dashed var(--gold-l);padding:12px 14px 14px;display:grid;gap:6px;animation:rcOut .7s var(--ease) both;-webkit-mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) -10px 100%/20px 51% repeat-x,linear-gradient(#000 0 0) top/100% 52% no-repeat;mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) -10px 100%/20px 51% repeat-x,linear-gradient(#000 0 0) top/100% 52% no-repeat}
+.rcpt .rc-h{display:flex;align-items:center;gap:6px;font-family:var(--fh);font-size:12.5px;color:var(--gold-d);margin-bottom:2px}
+.rcpt .rc-r{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--mut)}.rcpt .rc-r b{color:var(--txt);font-weight:600;text-align:end}
+@keyframes rcOut{from{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.swipe .sw-txt{animation:none;color:var(--gold-l);background:none}.rcpt .rc-in{animation:none}}
 </style>
 </head>
 <body>
@@ -1247,11 +1265,33 @@ function say(who,html){const m=document.createElement('div');m.className='m '+wh
 function thinking(){const m=say('a','<span class="typing"><i></i><i></i><i></i></span>');return m}
 function plan(title,steps,onOk,okLabel='أوافق ونفّذ'){
  const box=document.createElement('div');box.className='plan';
- box.innerHTML=`<h4>${ic('layers','sm')}${title}</h4><ol>${steps.map(s=>`<li><span class="st"></span>${s}</li>`).join('')}</ol><div class="approve"><small>${ic('lock','sm')}ما راح أنفذ شيء قبل موافقتك</small><button class="btn btn-pri btn-sm" data-ok>${okLabel}</button><button class="btn btn-ghost btn-sm" data-no>إلغاء</button></div>`;
+ box.innerHTML=`<h4>${ic('layers','sm')}${title}</h4><ol>${steps.map(s=>`<li><span class="st"></span>${s}</li>`).join('')}</ol><div class="approve"><small>${ic('lock','sm')}ما راح أنفذ شيء قبل موافقتك</small><div class="swipe" data-ok role="button" tabindex="0" aria-label="${okLabel}"><span class="sw-fill"></span><span class="sw-txt">اسحب ← ${okLabel}</span><span class="sw-knob">${ic('check','sm')}</span></div><button class="btn btn-ghost btn-sm" data-no>إلغاء</button></div>`;
  $('#msgs').appendChild(box);box.scrollIntoView({behavior:calm?'auto':'smooth',block:'end'});
  box.querySelector('[data-no]').onclick=()=>{box.querySelector('.approve').innerHTML='<small>تم الإلغاء. ما نفذت شيء.</small>'};
- box.querySelector('[data-ok]').onclick=()=>{box.querySelector('.approve').remove();const lis=[...box.querySelectorAll('li')];let i=0;
-  const tick=()=>{if(i>0){lis[i-1].className='done';lis[i-1].querySelector('.st').innerHTML=ic('check','sm')}if(i<lis.length){lis[i].className='run';i++;setTimeout(tick,calm?10:650)}else onOk()};tick()};
+ let done=false;
+ const go=()=>{if(done)return;done=true;box.querySelector('.approve').remove();const lis=[...box.querySelectorAll('li')];let i=0;
+  const tick=()=>{if(i>0){lis[i-1].className='done';lis[i-1].querySelector('.st').innerHTML=ic('check','sm')}if(i<lis.length){lis[i].className='run';i++;setTimeout(tick,calm?10:650)}else{receipt(box,title);onOk()}};tick()};
+ swipeInit(box.querySelector('.swipe'),go);
+}
+function swipeInit(el,go){
+ const knob=el.querySelector('.sw-knob'),fill=el.querySelector('.sw-fill');let x0=null,max=0,p=0,moved=false;
+ const set=v=>{p=Math.max(0,Math.min(1,v));knob.style.transform=`translateX(${-p*max}px)`;fill.style.width=`calc(${p*max}px + 44px)`;el.style.setProperty('--p',p)};
+ const finish=()=>{el.classList.add('ok');set(1);setTimeout(go,calm?0:260)};
+ knob.addEventListener('pointerdown',e=>{max=el.clientWidth-knob.offsetWidth-8;x0=e.clientX;moved=false;el.classList.add('drag');knob.setPointerCapture?.(e.pointerId)});
+ knob.addEventListener('pointermove',e=>{if(x0==null)return;const d=x0-e.clientX;if(Math.abs(d)>4)moved=true;set(max>0?d/max:0)});
+ const up=()=>{if(x0==null)return;x0=null;el.classList.remove('drag');if(p>.82)finish();else{if(!moved){el.classList.remove('nudge');void el.offsetWidth;el.classList.add('nudge')}set(0)}};
+ knob.addEventListener('pointerup',up);knob.addEventListener('pointercancel',up);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});
+ el.addEventListener('click',e=>{if(e.detail===0&&!el.classList.contains('ok'))finish()});
+}
+function receipt(box,title){
+ const d=new Date(),h=d.getHours(),m=d.getMinutes();
+ const ad=v=>String(v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+ const t=`${ad(((h+11)%12)+1)}:${ad(String(m).padStart(2,'0'))} ${h<12?'ص':'م'}`;
+ const ref='ت-'+ad(1000+Math.floor(Math.random()*9000));
+ const r=document.createElement('div');r.className='rcpt';r.setAttribute('role','status');
+ r.innerHTML=`<div class="rc-in"><div class="rc-h">${ic('check','sm')}تم بموافقتك</div><div class="rc-r"><span>الطلب</span><b>${title}</b></div><div class="rc-r"><span>الوقت</span><b>${t}</b></div><div class="rc-r"><span>رقم المرجع</span><b>${ref}</b></div></div>`;
+ box.appendChild(r);
 }
 function agHandle(q){
  say('u',esc(q));const t=thinking();
