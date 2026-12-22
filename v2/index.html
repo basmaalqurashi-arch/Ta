@@ -725,6 +725,7 @@ mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:li
 .jrny b{font-size:12px;font-family:var(--fh)}.jrny small{font-size:10.5px;color:var(--mut)}
 .jrny li.done .ji{background:var(--gold-s);color:var(--gold-d)}.jrny li.done .jn{background:var(--gold);border-color:var(--gold);color:#fff}
 .jrny li.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,139,96,.14)}.jrny li.cur .ji{background:var(--ink);color:var(--gold-l)}.jrny li.cur .jn{border-color:var(--gold);color:var(--gold-d)}
+.jcard{min-width:0;max-width:100%;overflow:hidden}.jcard .jrny{max-width:100%}
 @media(max-width:800px){.jrny{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.jrny li{flex:0 0 118px;scroll-snap-align:start}}
 </style>
 </head>
@@ -968,7 +969,7 @@ const AIF=[
  ['trend','توقّع الاستقرار الوظيفي','يقدّر احتمال بقاء الموظف في الوظيفة','قريبًا']
 ];
 const JOURNEY=[['brief','نشر الفرصة','الوكيل يكتب الوصف'],['file','استقبال الطلبات','ترتيب حسب التطابق'],['target','الفرز والتقييم','مهارات وشخصية'],['cal','المقابلات','جدولة وتذكير'],['check','العرض الوظيفي','بعد موافقتك'],['users','التعيين والمتابعة','تقييم فترة التجربة']];
-const journey=()=>{const cur=S.cands.some(c=>c.s>=3)?4:S.cands.some(c=>c.s===2)?3:S.cands.some(c=>c.s===1)?2:1;return `<div class="card" style="margin-bottom:16px"><div class="ch"><h2>رحلة التوظيف مع وكيلك</h2><a class="btn-text" href="#pipeline">المرشحون</a></div><ol class="jrny">${JOURNEY.map(([i,t,d],n)=>`<li class="${n<cur?'done':n===cur?'cur':''}"><span class="jn">${n<cur?ic('check','sm'):nf(n+1)}</span><span class="ji">${ic(i)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol></div>`};
+const journey=()=>{const cur=S.cands.some(c=>c.s>=3)?4:S.cands.some(c=>c.s===2)?3:S.cands.some(c=>c.s===1)?2:1;return `<div class="card jcard" style="margin-bottom:16px"><div class="ch"><h2>رحلة التوظيف مع وكيلك</h2><a class="btn-text" href="#pipeline">المرشحون</a></div><ol class="jrny">${JOURNEY.map(([i,t,d],n)=>`<li class="${n<cur?'done':n===cur?'cur':''}"><span class="jn">${n<cur?ic('check','sm'):nf(n+1)}</span><span class="ji">${ic(i)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol></div>`};
 const SVC4=[
  ['التوظيف','users','نوصّلك بالكفاءات المناسبة، ونفتح للباحثين عن عمل أبواب الفرص.','قدّم عني','قدّم لي على أنسب وظيفة'],
  ['التدريب','bars','برامج عملية ترفع مهاراتك ومهارات فريقك، بشهادات حضور.','شوف الدورات','وش الدورات المتاحة؟'],
