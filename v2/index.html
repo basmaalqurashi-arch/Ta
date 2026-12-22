@@ -685,7 +685,7 @@ mark{background:linear-gradient(transparent 60%,var(--gold-s) 60%);color:var(--g
 .svc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px;margin:0 auto}
 .s4{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px 16px;border-radius:20px;background:#fff;border:1px solid var(--line);transition:border-color .2s,transform .2s}
 .s4:hover{border-color:var(--gold-l);transform:translateY(-2px)}
-.s4n{position:absolute;top:10px;inset-inline-start:14px;font-family:var(--fh);font-size:11px;color:var(--gold);letter-spacing:.5px}
+.s4n{position:absolute;top:10px;inset-inline-start:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-size:11px;color:var(--gold-d);border:1px solid var(--line2)}
 .s4i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--gold-d);background:radial-gradient(circle,var(--gold-s) 55%,transparent 56%);box-shadow:0 0 0 1px var(--line) inset;margin-bottom:4px}
 .s4i .ic{width:26px;height:26px;stroke-width:1.5}
 .s4 h3{font-size:14.5px;position:relative;padding-bottom:6px}
@@ -855,7 +855,7 @@ function landing(){
 <section class="sec2" id="s-svc"><div class="wrap">
  <div class="shead c rv"><span class="kicker">نقدّم لك</span><h2>أربع خدمات <mark>متكاملة</mark></h2><p>كلها تحت سقف واحد، ووكيلك يتابعها عنك.</p></div>
  <div class="roof" aria-hidden="true"></div>
- <div class="svc4">${SVC4.map((x,n)=>`<article class="s4 rv" style="--d:${n*.06}s"><span class="s4n">${nf(0)}${nf(n+1)}</span><span class="s4i">${ic(x[1])}</span><h3>${x[0]}</h3><p>${x[2]}</p><button class="s4go" data-a="q" data-v="${x[4]}">${x[3]}${ic('arrow','sm')}</button></article>`).join('')}</div>
+ <div class="svc4">${SVC4.map((x,n)=>`<article class="s4 rv" style="--d:${n*.06}s"><span class="s4n">${nf(n+1)}</span><span class="s4i">${ic(x[1])}</span><h3>${x[0]}</h3><p>${x[2]}</p><button class="s4go" data-a="q" data-v="${x[4]}">${x[3]}${ic('arrow','sm')}</button></article>`).join('')}</div>
 </div></section>
 
 <section class="sec2" id="s-aud"><div class="wrap">
@@ -1208,7 +1208,7 @@ function agHandle(q){
   else if(/دور/.test(q)&&/سجل|سجّل|اشترك/.test(q)){const c=S.courses.find(c=>q.includes(c.t))||S.courses.find(c=>c.t.split(' ').some(w=>w.length>3&&q.includes(w)))||S.courses.find(c=>!c.mine)||S.courses[0];
    if(c.mine){say('a',`أنت مسجّل في «${c.t}» من قبل. تتابع حضورك من <a href="#training">التدريب</a>.`);return}
    say('a',`«${c.t}»: ${c.mode}، مدتها ${c.len}، مع ${c.tr}. باقي ${seatN(c.left)}.`);
-   plan(`التسجيل في ${c.t}`,['أحجز لك مقعد في الدورة','أضيفها لصفحة التدريب','أذكّرك قبل أول محاضرة'],()=>{c.mine=true;c.left--;notify('سجّلناك في '+c.t);say('a',`تم تسجيلك في «${c.t}». تلقاها في <a href="#training">التدريب</a>.`)},'أوافق وسجّلني')}
+   plan(`التسجيل في ${c.t}`,['أحجز لك مقعد في الدورة','أضيفها لصفحة التدريب','أذكّرك قبل أول محاضرة'],()=>{c.mine=true;c.left--;notify('سجّلناك في '+c.t);$$('#msgs .crow button').forEach(b=>{if(b.dataset.v.endsWith(c.t))b.outerHTML=`<span class="tag ok">${ic('check','sm')}مسجّل</span>`});say('a',`تم تسجيلك في «${c.t}». تلقاها في <a href="#training">التدريب</a>.`)},'أوافق وسجّلني')}
   else if(/قدّم|قدم|سجلني|سجّلني/.test(q)){const j=jm||best;if(!j){say('a','قدّمت على كل الوظائف المتاحة. أبلغك أول ما تنزل وظيفة جديدة تناسبك.');return}
    const m=match(j);say('a',`أنسب وظيفة لك: <b>${j.t}</b> في ${j.c} بتطابق ${nf(m.score)}٪. ${m.why.filter(w=>w[0]).map(w=>w[1]).slice(0,2).join('، ')}.`);
    plan(`التقديم على ${j.t}`,['أرفق سيرتك الذاتية المحفوظة','أعبي بيانات الطلب من ملفك','أرسل الطلب لـ'+j.c],()=>{S.apps[j.id]=0;say('a',`تم! أرسلت طلبك لوظيفة <b>${j.t}</b>. تقدر تتابعه من <a href="#apps">طلباتي</a>.`);notify('تم إرسال طلبك: '+j.t);if(route==='jobs'||route==='job'||route==='home'||route==='apps')render()})}
