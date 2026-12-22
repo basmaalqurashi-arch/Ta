@@ -932,7 +932,7 @@ function dock(role,menu){
  const q=DQ[role]||DQ.guest,half=Math.ceil(q.length/2),cur=h=>route===h||(route==='job'&&h==='jobs')?'aria-current="page"':'';
  const chip=([v,i,t],k)=>`<button class="dc ${k===0||k===q.length-1?'x':''}" data-a="dq" data-v="${v}">${ic(i,'sm')}${t}</button>`;
  const L=menu?menu.slice(0,4):[],lk=([h,i,t])=>`<a class="dl" href="#${h}" ${cur(h)}>${ic(i)}<span>${t}</span></a>`;
- if(!menu){return `<nav class="dock solo" aria-label="الوكيل الذكي"><div class="orbw"><button class="orb" data-a="agent" aria-label="افتح وكيلك الذكي">${ic('spark')}</button><small>وكيلك</small></div></nav>`}
+ if(!menu){return `<nav class="dock" aria-label="الوكيل الذكي"><div class="sd"><a class="dl" href="#s-svc">${ic('layers')}<span>خدماتنا</span></a></div><div class="orbw"><button class="orb" data-a="agent" aria-label="افتح وكيلك الذكي">${ic('spark')}</button><small>وكيلك</small></div><div class="sd"><a class="dl" href="#s-aud">${ic('users')}<span>البوابات</span></a></div></nav>`}
  return `<nav class="dock" aria-label="الوكيل الذكي والتنقل"><div class="sd">${L.slice(0,2).map(lk).join('')}</div><div class="orbw"><button class="orb" data-a="agent" aria-label="افتح وكيلك الذكي">${ic('spark')}</button><small>وكيلك</small></div><div class="sd">${L.slice(2,4).map(lk).join('')}</div></nav>`;
 }
 
