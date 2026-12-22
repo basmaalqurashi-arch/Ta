@@ -689,6 +689,7 @@ const advisors=['أ. هند المالكي','أ. فهد القرني'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>n.toLocaleString('ar-SA');
+const reqN=n=>n===1?'طلب جديد':n===2?'طلبين جديدين':n<=10?nf(n)+' طلبات جديدة':nf(n)+' طلب جديد';
 const sar=([a,b])=>`${nf(a)} – ${nf(b)} ر.س`;
 const initials=s=>s.trim()[0];
 const ini=n=>n.split(' ').pop().replace(/^ال/,'')[0];
@@ -803,7 +804,7 @@ function landing(){
   <p style="color:var(--mut);margin-top:12px;font-size:15.5px">انشر الوظيفة، والذكاء الاصطناعي يكتب لك وصفها ويرتب المتقدمين حسب التطابق، وأنت تراجع وتقرر.</p>
   <ul class="checks"><li>${ic('check')}وصف وظيفي جاهز من سطر واحد</li><li>${ic('check')}ملخص لكل مرشح ونقاط قوته</li><li>${ic('check')}جدولة المقابلات من مكان واحد</li><li>${ic('check')}تقارير التوطين والتوظيف</li></ul>
   <button class="btn btn-pri" data-a="login" data-v="org">جرّب لوحة المنشأة ${ic('arrow','sm')}</button></div>
- <div class="rv" style="--d:.1s"><div class="pipe" aria-label="مثال على مسار المرشحين">${STAGES.map((s,i)=>`<div class="pcol"><b>${s}<span>${S.cands.filter(c=>c.s===i).length}</span></b>${S.cands.filter(c=>c.s===i).map(c=>`<div class="pc"><b>${c.n}</b><div class="m"><span class="mini-bar"><i style="width:${c.sc}%"></i></span>${c.sc}%</div></div>`).join('')}</div>`).join('')}</div>
+ <div class="rv" style="--d:.1s"><div class="pipe" aria-label="مثال على مسار المرشحين">${STAGES.map((s,i)=>`<div class="pcol"><b>${s}<span>${nf(S.cands.filter(c=>c.s===i).length)}</span></b>${S.cands.filter(c=>c.s===i).map(c=>`<div class="pc"><b>${c.n}</b><div class="m"><span class="mini-bar"><i style="width:${c.sc}%"></i></span>${nf(c.sc)}٪</div></div>`).join('')}</div>`).join('')}</div>
   <div class="human">${ic('users')}الترتيب يساعدك فقط. القرار النهائي دائمًا لمراجع بشري.</div></div>
 </div></section>
 
@@ -975,7 +976,7 @@ training(){
 org(){
  return ph('لوحة المنشأة','شركة الواحة · نظرة عامة على التوظيف.',`<a class="btn btn-pri" href="#post">${ic('plus','sm')}وظيفة جديدة</a>`)+`<div class="g g4">${kpi('brief','٢','وظائف منشورة')}${kpi('users',nf(S.cands.length),'مرشحون','+٣ اليوم')}${kpi('cal','٤','مقابلات الأسبوع')}${kpi('clock','٦ أيام','متوسط مدة التوظيف')}</div>
  <div class="card" style="margin-top:16px"><div class="ch"><h2>خدمات المنشأة</h2><a class="btn-text" href="#services">طلباتك</a></div>${osvcGrid()}</div>
- <div class="g g-main" style="margin-top:16px"><div class="card"><div class="ch"><h2>أفضل المرشحين: أخصائي موارد بشرية</h2><a class="btn-text" href="#pipeline">المسار كامل</a></div><div class="tscroll"><table class="t"><thead><tr><th>المرشح</th><th>المهارات</th><th>التطابق</th><th>المرحلة</th></tr></thead><tbody>${[...S.cands].sort((a,b)=>b.sc-a.sc).map(c=>`<tr><td><b>${c.n}</b></td><td>${c.sk.map(s=>`<span class="tag">${s}</span>`).join(' ')}</td><td><div style="display:flex;align-items:center;gap:8px;min-width:110px"><span class="mini-bar"><i style="width:${c.sc}%"></i></span>${c.sc}%</div></td><td><span class="tag info">${STAGES[c.s]}</span></td></tr>`).join('')}</tbody></table></div><div class="human">${ic('users')}الترتيب للمساعدة فقط، والقرار للمراجع البشري.</div></div>
+ <div class="g g-main" style="margin-top:16px"><div class="card"><div class="ch"><h2>أفضل المرشحين: أخصائي موارد بشرية</h2><a class="btn-text" href="#pipeline">المسار كامل</a></div><div class="tscroll"><table class="t"><thead><tr><th>المرشح</th><th>المهارات</th><th>التطابق</th><th>المرحلة</th></tr></thead><tbody>${[...S.cands].sort((a,b)=>b.sc-a.sc).map(c=>`<tr><td><b>${c.n}</b></td><td>${c.sk.map(s=>`<span class="tag">${s}</span>`).join(' ')}</td><td><div style="display:flex;align-items:center;gap:8px;min-width:110px"><span class="mini-bar"><i style="width:${c.sc}%"></i></span>${nf(c.sc)}٪</div></td><td><span class="tag info">${STAGES[c.s]}</span></td></tr>`).join('')}</tbody></table></div><div class="human">${ic('users')}الترتيب للمساعدة فقط، والقرار للمراجع البشري.</div></div>
  <div class="g" style="align-content:start"><div class="aitip">${ic('spark')}<div><b>ملخص الذكاء الاصطناعي</b><p>خالد الزهراني يغطي كل المهارات المطلوبة وعنده ٣ سنوات خبرة. نقترح مقابلته أولًا.</p></div></div>
  <div class="card"><h2 style="margin-bottom:6px">المتقدمون حسب المصدر</h2><div class="bars2">${[['المنصة',12],['الوكيل',7],['الإحالة',3]].map(([l,v])=>`<div>${nf(v)}<i style="--h:${v/12*100}%"></i>${l}</div>`).join('')}</div></div></div></div>`},
 services(){return ph('خدمات المنشأة','كل خدمات التعاونية لمنشأتك في مكان واحد.')+`<div class="g">${osvcGrid()}<div class="card"><div class="ch"><h2>طلباتك</h2></div>${oreqList()}</div><div class="aitip">${ic('spark')}<div><b>تقدر تطلبها من وكيلك</b><p>قل له مثلًا: «اطلب دورة Excel لـ ١٠ موظفين» أو «فعّل لنا الاتصال الداخلي».</p></div></div></div>`},
@@ -1113,14 +1114,15 @@ function typeAns(){if(typed)return;typed=true;const el=$('#aiAns');const txt='ل
  setTimeout(()=>{if(calm){el.textContent=txt;return}el.textContent='';let i=0;const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(t)},22)},1100)}
 
 /* ================= AGENT ================= */
-const A={open:false,msgs:[],guest:false};const AR=()=>S.role||'ind';
+const A={open:false,msgs:[],guest:false,gr:null};const AR=()=>S.role||A.gr||'ind';
+const orgQ=q=>/الطلبات|موظفينا|الاتصال الداخلي|مرشح|إعلاني/.test(q);
 function agentHTML(){return `<div class="dh"><span class="av">${ic('spark')}</span><div><b id="agT">وكيلك في تعاونية</b><small><span class="live"></span>يسوي الشغل عنك، وينتظر موافقتك قبل أي خطوة</small></div><button class="iconbtn" data-a="agclose" aria-label="إغلاق">${ic('x')}</button></div>
  <div class="msgs" id="msgs" aria-live="polite"></div>
- <div class="qchips">${(DQ[S.role]||DQ.ind).map(x=>x[0]).map(q=>`<button class="chip" data-a="agq" data-v="${q}">${q}</button>`).join('')}</div>
+ <div class="qchips">${(DQ[S.role||A.gr]||DQ.ind).map(x=>x[0]).map(q=>`<button class="chip" data-a="agq" data-v="${q}">${q}</button>`).join('')}</div>
  <form class="din" data-f="ag"><label class="sr" for="agi">اكتب طلبك</label><input id="agi" name="q" placeholder="قل لوكيلك وش تبي..." autocomplete="off"><button aria-label="إرسال">${ic('send','sm flip')}</button></form>`}
 function openAgent(){const d=$('#agent');if(!d.innerHTML)d.innerHTML=agentHTML();else d.querySelector('.qchips').outerHTML=agentHTML().match(/<div class="qchips">[\s\S]*?<\/div>/)[0];
  d.classList.add('open');d.setAttribute('aria-hidden','false');$('#scrim').classList.add('open');A.open=true;
- if(!$('#msgs').children.length)say('a',S.role==='org'?`هلا ${ROLES.org.n}! أنا وكيلك: أستقبل طلبات التوظيف وأرتبها، أطلب دورات لموظفيك، وأفعّل لكم الاتصال الداخلي. ما أنفذ أي خطوة قبل موافقتك.`:`هلا ${S.role?ROLES[S.role].n.split(' ')[0]:'فيك'}! أنا وكيلك: أدور لك وظائف وأقدّم عنك، أحجز استشاراتك، وأتابع طلباتك. ما أنفذ أي خطوة قبل موافقتك.`);
+ if(!$('#msgs').children.length)say('a',(S.role||A.gr)==='org'?`هلا ${ROLES.org.n}! أنا وكيلك: أستقبل طلبات التوظيف وأرتبها، أطلب دورات لموظفيك، وأفعّل لكم الاتصال الداخلي. ما أنفذ أي خطوة قبل موافقتك.`:`هلا ${S.role?ROLES[S.role].n.split(' ')[0]:'فيك'}! أنا وكيلك: أدور لك وظائف وأقدّم عنك، أحجز استشاراتك، وأتابع طلباتك. ما أنفذ أي خطوة قبل موافقتك.`);
  setTimeout(()=>$('#agi').focus(),300)}
 function closeAgent(){$('#agent').classList.remove('open');$('#agent').setAttribute('aria-hidden','true');$('#scrim').classList.remove('open');A.open=false;$('.orb')?.focus()}
 function say(who,html){const m=document.createElement('div');m.className='m '+who;m.innerHTML=html;$('#msgs').appendChild(m);m.scrollIntoView({behavior:calm?'auto':'smooth',block:'end'});return m}
@@ -1146,19 +1148,19 @@ function agHandle(q){
    plan('تفعيل الاتصال الداخلي',['أجهز طلب التفعيل لـ ٤٠ موظف','أضيف أقسام الموارد البشرية والمالية والتقنية','أرسل الطلب لفريق التعاونية'],()=>{addOrgReq('comm','',40);say('a','أرسلت طلب التفعيل. تتابعه من <a href="#services">خدمات المنشأة</a>.');notify('أرسل الوكيل طلب تفعيل الاتصال الداخلي');if(route==='services'||route==='org')render()},'أوافق وأرسل الطلب')}
   else if(/رتّب|رتب|استقبل|الطلبات الجديدة/.test(q)){const nw=S.cands.filter(c=>c.s===0).sort((a,b)=>b.sc-a.sc);
    if(!nw.length){say('a','ما فيه طلبات جديدة الحين. أبلغك أول ما يوصل طلب.');return}
-   say('a',`وصلك ${nf(nw.length)} طلبات جديدة على «أخصائي موارد بشرية». رتبتها حسب التطابق:<br>`+nw.map((c,i)=>`${nf(i+1)}. <b>${c.n}</b>: ${c.sc}% (${c.sk.join('، ')})`).join('<br>')+`<br><small style="color:var(--mut)">الترتيب يساعدك، والقرار لك.</small>`);
+   say('a',`وصلك ${reqN(nw.length)} على «أخصائي موارد بشرية». رتبتها حسب التطابق:<br>`+nw.map((c,i)=>`${nf(i+1)}. <b>${c.n}</b>: ${nf(c.sc)}٪ (${c.sk.join('، ')})`).join('<br>')+`<br><small style="color:var(--mut)">الترتيب يساعدك، والقرار لك.</small>`);
    plan('استقبال الطلبات',[`أنقل ${nw[0].n} لمرحلة المراجعة`,'أرسل لباقي المتقدمين رسالة استلام','أحدّث لوحة المرشحين'],()=>{S.cands[S.cands.indexOf(nw[0])].s=1;say('a',`تم. ${nw[0].n} صار في المراجعة، وباقي المتقدمين وصلتهم رسالة استلام. تقدر تشوفهم في <a href="#pipeline">المرشحين</a>.`);notify('نقل الوكيل '+nw[0].n+' للمراجعة');if(route==='org'||route==='pipeline')render()},'أوافق ونفّذ')}
   else if(/قدّم|قدم|سجلني|سجّلني/.test(q)){const j=jm||best;if(!j){say('a','قدّمت على كل الوظائف المتاحة. أبلغك أول ما تنزل وظيفة جديدة تناسبك.');return}
-   const m=match(j);say('a',`أنسب وظيفة لك: <b>${j.t}</b> في ${j.c} بتطابق ${m.score}%. ${m.why.filter(w=>w[0]).map(w=>w[1]).slice(0,2).join('، ')}.`);
+   const m=match(j);say('a',`أنسب وظيفة لك: <b>${j.t}</b> في ${j.c} بتطابق ${nf(m.score)}٪. ${m.why.filter(w=>w[0]).map(w=>w[1]).slice(0,2).join('، ')}.`);
    plan(`التقديم على ${j.t}`,['أرفق سيرتك الذاتية المحفوظة','أعبي بيانات الطلب من ملفك','أرسل الطلب لـ'+j.c],()=>{S.apps[j.id]=0;say('a',`تم! أرسلت طلبك لوظيفة <b>${j.t}</b>. تقدر تتابعه من <a href="#apps">طلباتي</a>.`);notify('تم إرسال طلبك: '+j.t);if(route==='jobs'||route==='job'||route==='home'||route==='apps')render()})}
   else if(/استشار|احجز|موعد/.test(q)){const s=services.find(s=>q.includes(s.k))||services[1];say('a',`لقيت موعد متاح لـ<b>استشارة ${s.k}</b> مع ${advisors[0]} يوم الأحد ٢٧ ديسمبر الساعة ١١:٣٠ ص، عن بُعد.`);
    plan('حجز الاستشارة',['أحجز الموعد مع المستشار','أضيفه لمواعيدك','أجدول تذكير قبل الموعد بيوم'],()=>{S.bookings.push({s:s.k,a:advisors[0],d:'الأحد ٢٧ ديسمبر',h:'١١:٣٠ ص'});say('a','تم الحجز. بيوصلك تذكير قبل الموعد بيوم.');notify('تم حجز استشارة '+s.k);if(route==='consult'||route==='home')render()},'أوافق على الحجز')}
   else if(/طلب|وصل|حالة/.test(q)){const e=Object.entries(S.apps);say('a',e.length?e.map(([id,s])=>{const j=jobs.find(x=>x.id==id);return `<b>${j.t}</b>: ${STAGES[s]}`}).join('<br>')+'<br><small style="color:var(--mut)">المصدر: طلباتي</small>':'ما عندك طلبات حاليًا. تبيني أقدّم لك على أنسب وظيفة؟')}
-  else if(/مرشح|لخص/.test(q)){const c=[...S.cands].sort((a,b)=>b.sc-a.sc)[0];say('a',`أفضل مرشح: <b>${c.n}</b> بتطابق ${c.sc}%. عنده ${c.sk.join('، ')}. أقترح تبدأ فيه المقابلات. القرار لك.`)}
+  else if(/مرشح|لخص/.test(q)){const c=[...S.cands].sort((a,b)=>b.sc-a.sc)[0];say('a',`أفضل مرشح: <b>${c.n}</b> بتطابق ${nf(c.sc)}٪. عنده ${c.sk.join('، ')}. أقترح تبدأ فيه المقابلات. القرار لك.`)}
   else if(/وصف/.test(q)){say('a','جهزت لك مسودة في صفحة <a href="#post">نشر وظيفة</a>. اكتب المسمى واضغط «اكتب الوصف».')}
   else if(/تعميم|تعاميم|أخبار/.test(q)){say('a',(S.role==='emp'||S.role==='admin')?'آخر التعاميم:<br>'+S.news.map(n=>'• '+n.t).join('<br>'):'التعاميم الداخلية متاحة لموظفي التعاونية فقط.')}
   else if(/دور|تدريب/.test(q)){say('a','الدورات المتاحة:<br>'+S.courses.map(c=>`• ${c.t} (${c.mode}، ${c.len})`).join('<br>'))}
-  else if(/وظ|شغل|فرص|عمل/.test(q)){const L=[...jobs].sort((a,b)=>match(b).score-match(a).score).slice(0,3);say('a','أنسب ٣ وظائف لك:<br>'+L.map(j=>`• <a href="#job/${j.id}">${j.t}</a>، ${j.c} (${match(j).score}%)`).join('<br>'))}
+  else if(/وظ|شغل|فرص|عمل/.test(q)){const L=[...jobs].sort((a,b)=>match(b).score-match(a).score).slice(0,3);say('a','أنسب ٣ وظائف لك:<br>'+L.map(j=>`• <a href="#job/${j.id}">${j.t}</a>، ${j.c} (${nf(match(j).score)}٪)`).join('<br>'))}
   else say('a','ما فهمت طلبك بالضبط. جرّب: «قدّم لي على وظيفة»، «احجز استشارة»، أو «وين وصل طلبي؟»');
  },calm?50:900);
 }
@@ -1183,8 +1185,8 @@ document.addEventListener('click',e=>{
  const go=r=>{location.hash===('#'+r)?render():location.hash=r};
  switch(a){
   case 'login':S.role=v;location.hash=MENU[v][0][0];if(location.hash==='#'+MENU[v][0][0])render();toast('دخلت كـ'+ROLES[v].t);break;
-  case 'logout':S.role=null;closeAgent();$('#agent').innerHTML='';history.replaceState(null,'',location.pathname);render();break;
-  case 'q':case 'dq':if(!S.role)A.guest=true;openAgent();agHandle(v);break;
+  case 'logout':S.role=null;A.gr=null;closeAgent();$('#agent').innerHTML='';history.replaceState(null,'',location.pathname);render();break;
+  case 'q':case 'dq':if(!S.role){A.guest=true;A.gr=orgQ(v)?'org':'ind'}openAgent();agHandle(v);break;
   case 'aud':$$('.audtab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));$('#audpane').innerHTML=audPane(v);break;
   case 'open':if(e.target.closest('.save'))return;if(route==='jobs'||route==='job'){jf.cur=+v;history.replaceState(null,'','#job/'+v);route='job';renderJobs();if(innerWidth<1100)$('#jd').scrollIntoView({behavior:'smooth'})}else go('job/'+v);break;
   case 'save':e.stopPropagation();{const id=+v;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);$$(`.save[data-v="${id}"]`).forEach(s=>s.setAttribute('aria-pressed',S.saved.has(id)));toast(S.saved.has(id)?'حفظنا الوظيفة':'شلنا الوظيفة من المحفوظات','bookmark')}break;
@@ -1213,7 +1215,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.f)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
  switch(f.dataset.f){
-  case 'hero':if(d.q.trim()){A.guest=true;openAgent();agHandle(d.q.trim());f.reset()}break;
+  case 'hero':if(d.q.trim()){A.guest=true;A.gr=orgQ(d.q)?'org':'ind';openAgent();agHandle(d.q.trim());f.reset()}break;
   case 'gs':if(d.q.trim())location.hash='results/'+encodeURIComponent(d.q.trim());break;
   case 'ag':if(d.q.trim()){agHandle(d.q.trim());f.reset()}break;
   case 'prof':S.me.q=d.q;S.me.f=d.f;S.me.exp=+d.exp||0;S.me.skills=d.sk.split(/[،,]/).map(s=>s.trim()).filter(Boolean);toast('حفظنا ملفك وحدّثنا الترشيحات');render();break;
