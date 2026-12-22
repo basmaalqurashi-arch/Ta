@@ -708,6 +708,24 @@ mark{background:linear-gradient(transparent 60%,var(--gold-s) 60%);color:var(--g
 mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 66%,var(--gold-s) 66%,var(--gold-s) 94%,transparent 94%)}
 .dock.solo,.dock.solo:is(*){left:auto;right:auto;inset-inline-end:16px;transform:none;bottom:calc(16px + env(safe-area-inset-bottom))}
 @media(max-width:960px){.dock.solo{left:auto;right:auto;inset-inline-end:14px;transform:none;bottom:calc(14px + env(safe-area-inset-bottom))}.dock.solo .orb{width:54px;height:54px}.dock.solo .orb .ic{width:24px;height:24px}}
+
+/* round 10: AI capabilities, hiring journey */
+.aig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:980px;margin:0 auto}
+.aif{display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.afi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--gold-s);color:var(--gold-d);flex:none}
+.aif b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-family:var(--fh);font-size:13px}.aif small{display:block;color:var(--mut);font-size:11.5px;line-height:1.5;margin-top:2px}
+.bdg{font-style:normal;font-family:var(--fb);font-size:10px;font-weight:600;padding:1px 8px;border-radius:99px;line-height:1.7}
+.bdg.nw{background:var(--ink);color:var(--gold-l)}.bdg.sn{background:var(--soft2);color:var(--mut);border:1px solid var(--line)}
+@media(max-width:800px){.aig{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.aif{flex-direction:column;gap:6px;padding:12px}.afi{width:32px;height:32px}}
+.jrny{list-style:none;margin:0;padding:4px 0 2px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.jrny li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.jrny .jn{position:absolute;top:8px;inset-inline-start:8px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-family:var(--fh);border:1px solid var(--line2);color:var(--mut)}
+.jrny .jn .ic{width:12px;height:12px}
+.jrny .ji{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--mut2)}
+.jrny b{font-size:12px;font-family:var(--fh)}.jrny small{font-size:10.5px;color:var(--mut)}
+.jrny li.done .ji{background:var(--gold-s);color:var(--gold-d)}.jrny li.done .jn{background:var(--gold);border-color:var(--gold);color:#fff}
+.jrny li.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,139,96,.14)}.jrny li.cur .ji{background:var(--ink);color:var(--gold-l)}.jrny li.cur .jn{border-color:var(--gold);color:var(--gold-d)}
+@media(max-width:800px){.jrny{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.jrny li{flex:0 0 118px;scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -871,6 +889,11 @@ function landing(){
  <div class="svc4">${SVC4.map((x,n)=>`<article class="s4 rv" style="--d:${n*.06}s"><span class="s4n">${nf(n+1)}</span><span class="s4i">${ic(x[1])}</span><h3>${x[0]}</h3><p>${x[2]}</p><button class="s4go" data-a="q" data-v="${x[4]}">${x[3]}${ic('arrow','sm')}</button></article>`).join('')}</div>
 </div></section>
 
+<section class="sec2" id="s-ai"><div class="wrap">
+ <div class="shead c rv"><span class="kicker">بالذكاء الاصطناعي</span><h2>وش يسوي <mark>وكيلك</mark>؟</h2></div>
+ <div class="aig">${AIF.map((f,n)=>`<div class="aif rv" style="--d:${n*.04}s"><span class="afi">${ic(f[0])}</span><div><b>${f[1]}${f[3]?`<i class="bdg ${f[3]==='جديد'?'nw':'sn'}">${f[3]}</i>`:''}</b><small>${f[2]}</small></div></div>`).join('')}</div>
+</div></section>
+
 <section class="sec2" id="s-aud"><div class="wrap">
  <div class="shead c rv"><h2>سجّل معنا <mark>اليوم</mark></h2><p>اختر بوابتك، وكل فئة تلقى اللي يخصها داخل مساحتها.</p></div>
  <div class="portals">${ROLECARDS.map((r,n)=>`<button class="pcard rv" style="--d:${n*.05}s" data-a="login" data-v="${r.k}"><span class="pi">${ic(r.i)}</span><span class="pt"><b>${r.t}</b><small>${r.s}</small></span>${ic('arrow','sm pa')}</button>`).join('')}</div>
@@ -923,8 +946,8 @@ function shell(inner){
 }
 
 const DQ={
- ind:[['قدّم لي على أنسب وظيفة','brief','قدّم عني'],['احجز لي استشارة وظيفية','cal','احجز استشارة'],['وين وصل طلبي؟','clip','وين طلبي؟'],['وش الدورات المتاحة؟','cap','الدورات']],
- org:[['رتّب لي الطلبات الجديدة','users','استقبل الطلبات'],['اطلب دورة لموظفينا','cap','دورة لموظفينا'],['فعّل لنا الاتصال الداخلي','mega','الاتصال الداخلي'],['لخص لي أفضل مرشح','spark','أفضل مرشح']],
+ ind:[['قدّم لي على أنسب وظيفة','brief','قدّم عني'],['احجز لي استشارة وظيفية','cal','احجز استشارة'],['وين وصل طلبي؟','clip','وين طلبي؟'],['وش الدورات المتاحة؟','cap','الدورات'],['حلّل سيرتي الذاتية','file','حلّل سيرتي']],
+ org:[['رتّب لي الطلبات الجديدة','users','استقبل الطلبات'],['اطلب دورة لموظفينا','cap','دورة لموظفينا'],['فعّل لنا الاتصال الداخلي','mega','الاتصال الداخلي'],['لخص لي أفضل مرشح','spark','أفضل مرشح'],['قيّم أداء موظفينا','chart','تقييم الموظفين']],
  emp:[['وش آخر التعاميم؟','mega','التعاميم'],['وش الدورات المتاحة؟','cap','الدورات'],['احجز لي استشارة مهنية','cal','استشارة'],['وش الوظائف المتاحة؟','brief','الوظائف']],
  guest:[['قدّم لي على أنسب وظيفة','brief','قدّم عني'],['رتّب لي الطلبات الجديدة','building','للمنشآت']]
 };DQ.admin=DQ.emp;
@@ -936,6 +959,16 @@ function dock(role,menu){
  return `<nav class="dock" aria-label="الوكيل الذكي والتنقل"><div class="sd">${L.slice(0,2).map(lk).join('')}</div><div class="orbw"><button class="orb" data-a="agent" aria-label="افتح وكيلك الذكي">${ic('spark')}</button><small>وكيلك</small></div><div class="sd">${L.slice(2,4).map(lk).join('')}</div></nav>`;
 }
 
+const AIF=[
+ ['file','تحليل السيرة الذاتية','يقرأ سيرتك ويطلع مهاراتك وخبراتك',''],
+ ['target','مطابقة من أكثر من جانب','المهارات والخبرة والمجال، مع السبب',''],
+ ['user','تقييم المهارات والشخصية','اختبارات قصيرة توضح نقاط القوة','جديد'],
+ ['spark','وصف وظيفي جاهز','تكتب سطر، والوكيل يكمل الإعلان',''],
+ ['shield','فرز عادل','ينبهك لأي تحيّز في ترتيب المرشحين',''],
+ ['trend','توقّع الاستقرار الوظيفي','يقدّر احتمال بقاء الموظف في الوظيفة','قريبًا']
+];
+const JOURNEY=[['brief','نشر الفرصة','الوكيل يكتب الوصف'],['file','استقبال الطلبات','ترتيب حسب التطابق'],['target','الفرز والتقييم','مهارات وشخصية'],['cal','المقابلات','جدولة وتذكير'],['check','العرض الوظيفي','بعد موافقتك'],['users','التعيين والمتابعة','تقييم فترة التجربة']];
+const journey=()=>{const cur=S.cands.some(c=>c.s>=3)?4:S.cands.some(c=>c.s===2)?3:S.cands.some(c=>c.s===1)?2:1;return `<div class="card" style="margin-bottom:16px"><div class="ch"><h2>رحلة التوظيف مع وكيلك</h2><a class="btn-text" href="#pipeline">المرشحون</a></div><ol class="jrny">${JOURNEY.map(([i,t,d],n)=>`<li class="${n<cur?'done':n===cur?'cur':''}"><span class="jn">${n<cur?ic('check','sm'):nf(n+1)}</span><span class="ji">${ic(i)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol></div>`};
 const SVC4=[
  ['التوظيف','users','نوصّلك بالكفاءات المناسبة، ونفتح للباحثين عن عمل أبواب الفرص.','قدّم عني','قدّم لي على أنسب وظيفة'],
  ['التدريب','bars','برامج عملية ترفع مهاراتك ومهارات فريقك، بشهادات حضور.','شوف الدورات','وش الدورات المتاحة؟'],
@@ -952,13 +985,13 @@ const OSVC=[
  {k:'post',i:'brief',t:'طرح فرصة وظيفية',d:'انشر وظيفة أو تدريب تعاوني، ووكيلك يستقبل الطلبات ويرتبها.',cta:'اطرح فرصة'},
  {k:'train',i:'cap',t:'دورات لموظفيكم',d:'اطلب برنامج تدريبي لفريقك، حضوري أو افتراضي، بشهادات معتمدة.',cta:'اطلب دورة'},
  {k:'comm',i:'mega',t:'تفعيل الاتصال الداخلي',d:'تعاميم وأخبار واستبيانات لموظفيك في مكان واحد.',cta:'اطلب التفعيل'},
- {k:'consult',i:'shield',t:'استشارات للمنشأة',d:'سياسات الموارد البشرية والهيكل التنظيمي مع مختصين.',cta:'اطلب استشارة'}];
+ {k:'consult',i:'shield',t:'استشارات للمنشأة',d:'سياسات الموارد البشرية والهيكل التنظيمي وتقييم موظفيكم مع مختصين.',cta:'اطلب استشارة'}];
 const osvcGrid=()=>`<div class="osvc">${OSVC.map(o=>`<button class="ocard" data-a="oreq" data-v="${o.k}"><span class="oi2">${ic(o.i,'lg')}</span><b>${o.t}</b><small>${o.d}</small><span class="ogo">${o.cta} ${ic('arrow','sm')}</span></button>`).join('')}</div>`;
 const oreqList=()=>S.orgReq.length?`<div class="tscroll"><table class="t"><thead><tr><th>الطلب</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${S.orgReq.map(r=>`<tr><td><b>${esc(r.t)}</b></td><td>${r.d}</td><td><span class="tag ${r.st==='مقبول'?'ok':'info'}">${r.st}</span></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${ic('clip')}<p>ما عندك طلبات خدمات بعد.</p></div>`;
 function oreqForm(k){const o=OSVC.find(x=>x.k===k);
  const F={train:`<div class="field"><label for="of1">الدورة</label><select class="inp" id="of1" name="a">${S.courses.map(c=>`<option>${c.t}</option>`).join('')}<option>برنامج مخصص لمنشأتنا</option></select></div><div class="g g2" style="gap:0 12px"><div class="field"><label for="of2">عدد الموظفين</label><input class="inp" id="of2" name="b" type="number" min="1" value="10" required></div><div class="field"><label for="of3">الصيغة</label><select class="inp" id="of3" name="c"><option>حضوري</option><option>افتراضي</option></select></div></div>`,
   comm:`<div class="g g2" style="gap:0 12px"><div class="field"><label for="of1">عدد الموظفين</label><input class="inp" id="of1" name="b" type="number" min="1" value="40" required></div><div class="field"><label for="of2">بداية التفعيل</label><select class="inp" id="of2" name="c"><option>فورًا</option><option>بداية الشهر القادم</option></select></div></div><div class="field"><label for="of3">الأقسام</label><input class="inp" id="of3" name="a" value="الموارد البشرية، المالية، التقنية"></div>`,
-  consult:`<div class="field"><label for="of1">نوع الاستشارة</label><select class="inp" id="of1" name="a"><option>سياسات ولوائح الموارد البشرية</option><option>مراجعة الهيكل التنظيمي</option></select></div><div class="field"><label for="of2">وش تحتاجون بالضبط؟</label><textarea class="inp" id="of2" name="c" placeholder="اختياري"></textarea></div>`}[k];
+  consult:`<div class="field"><label for="of1">نوع الاستشارة</label><select class="inp" id="of1" name="a"><option>سياسات ولوائح الموارد البشرية</option><option>مراجعة الهيكل التنظيمي</option><option>تقييم مهني لموظفينا</option><option>تقييم موظفين في فترة التجربة</option></select></div><div class="field"><label for="of2">وش تحتاجون بالضبط؟</label><textarea class="inp" id="of2" name="c" placeholder="اختياري"></textarea></div>`}[k];
  modal(`<h2>${o.t}</h2><p>${o.d}</p><form data-f="oreq" data-k="${k}" style="margin-top:16px">${F}<div class="row" style="margin-top:8px"><button type="button" class="btn btn-ghost" data-a="mclose">إلغاء</button><button class="btn btn-pri">أرسل الطلب</button></div></form>`)}
 function addOrgReq(k,a,b){const t=k==='train'?`${/^دورة|^برنامج/.test(a)?a:'دورة '+a} لـ ${empN(+b||10)}`:k==='comm'?`تفعيل الاتصال الداخلي لـ ${empN(+b||40)}`:`استشارة: ${a}`;S.orgReq.unshift({k,t,st:'قيد المراجعة',d:'اليوم'});return t}
 const ph=(t,p,a='')=>`<div class="ph"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div>${a}</div>`;
@@ -1042,7 +1075,7 @@ training(){
  return ph('التدريب والتطوير','دورات قصيرة بشهادة، تنضاف لملفك كمهارة موثّقة.')+`<div class="g g3">${S.courses.map((c,i)=>`<div class="card hov course"><div class="cov">${ic('cap')}<span class="tag" style="background:rgba(255,255,255,.14);color:#fff">${c.mode} · ${c.len}</span></div><h3 style="font-size:13.5px">${c.t}</h3><small style="color:var(--mut)">${c.tr} · متبقي ${nf(c.left)} مقعد</small>
  ${c.mine?`<div class="prog" role="progressbar" aria-valuenow="${c.p}" aria-valuemin="0" aria-valuemax="4" aria-label="تقدمك"><i style="width:${c.p*25}%"></i></div><small>${c.p==4?'مكتملة · الشهادة في ملفك':`حضرت ${nf(c.p)} من ٤ جلسات`}</small>${c.p<4?`<button class="btn btn-ghost btn-sm" data-a="attend" data-v="${i}">سجّل حضور جلسة</button>`:`<span class="tag ok">${ic('shield','sm')}موثّقة</span>`}`:`<button class="btn btn-pri btn-sm" data-a="enroll" data-v="${i}">سجّل في الدورة</button>`}</div>`).join('')}</div>`},
 org(){
- return ph('لوحة المنشأة','شركة الواحة · نظرة عامة على التوظيف.',`<a class="btn btn-pri" href="#post">${ic('plus','sm')}وظيفة جديدة</a>`)+`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>خدمات المنشأة</h2><a class="btn-text" href="#services">طلباتك</a></div>${osvcGrid()}</div><div class="g g4">${kpi('brief','٢','وظائف منشورة')}${kpi('users',nf(S.cands.length),'مرشحون','+٣ اليوم')}${kpi('cal','٤','مقابلات الأسبوع')}${kpi('clock','٦ أيام','متوسط مدة التوظيف')}</div>
+ return ph('لوحة المنشأة','شركة الواحة · نظرة عامة على التوظيف.',`<a class="btn btn-pri" href="#post">${ic('plus','sm')}وظيفة جديدة</a>`)+`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>خدمات المنشأة</h2><a class="btn-text" href="#services">طلباتك</a></div>${osvcGrid()}</div>${journey()}<div class="g g4">${kpi('brief','٢','وظائف منشورة')}${kpi('users',nf(S.cands.length),'مرشحون','+٣ اليوم')}${kpi('cal','٤','مقابلات الأسبوع')}${kpi('clock','٦ أيام','متوسط مدة التوظيف')}</div>
  <div class="g g-main" style="margin-top:16px"><div class="card"><div class="ch"><h2>أفضل المرشحين: أخصائي موارد بشرية</h2><a class="btn-text" href="#pipeline">المسار كامل</a></div><div class="tscroll"><table class="t"><thead><tr><th>المرشح</th><th>المهارات</th><th>التطابق</th><th>المرحلة</th></tr></thead><tbody>${[...S.cands].sort((a,b)=>b.sc-a.sc).map(c=>`<tr><td><b>${c.n}</b></td><td>${c.sk.map(s=>`<span class="tag">${s}</span>`).join(' ')}</td><td><div style="display:flex;align-items:center;gap:8px;min-width:110px"><span class="mini-bar"><i style="width:${c.sc}%"></i></span>${nf(c.sc)}٪</div></td><td><span class="tag info">${STAGES[c.s]}</span></td></tr>`).join('')}</tbody></table></div><div class="human">${ic('users')}الترتيب للمساعدة فقط، والقرار للمراجع البشري.</div></div>
  <div class="g" style="align-content:start"><div class="aitip">${ic('spark')}<div><b>ملخص الذكاء الاصطناعي</b><p>خالد الزهراني يغطي كل المهارات المطلوبة وعنده ٣ سنوات خبرة. نقترح مقابلته أولًا.</p></div></div>
  <div class="card"><h2 style="margin-bottom:6px">المتقدمون حسب المصدر</h2><div class="bars2">${[['المنصة',12],['الوكيل',7],['الإحالة',3]].map(([l,v])=>`<div>${nf(v)}<i style="--h:${v/12*100}%"></i>${l}</div>`).join('')}</div></div></div></div>`},
@@ -1224,7 +1257,12 @@ function agHandle(q){
  setTimeout(()=>{t.remove();
   const best=[...jobs].filter(j=>S.apps[j.id]==null).sort((a,b)=>match(b).score-match(a).score)[0];
   const jm=jobs.find(j=>q.includes(j.t));
-  if(/دور.*موظف|دورة لموظف|تدريب.*موظف/.test(q)){const c=S.courses.find(c=>q.includes(c.t.split(' ').pop()))||S.courses[1];const n=+((q.match(/\d+/)||[])[0])||10;
+  if(/قيّم|قيم أداء|تقييم/.test(q)&&/موظف/.test(q)&&AR()==='org'){
+   say('a','أقدر أرتب لكم تقييم مهني للموظفين مع مختصي التعاونية: اختبار مهارات قصير لكل موظف، وتقرير لكل قسم فيه نقاط القوة واحتياجات التدريب.');
+   plan('طلب تقييم مهني للموظفين',['أجهز طلب التقييم باسم منشأتك','أرسله لفريق الاستشارات في التعاونية','أبلغك بموعد البدء'],()=>{addOrgReq('consult','تقييم مهني لموظفينا');say('a','أرسلت الطلب. تتابعه من <a href="#services">خدمات المنشأة</a>.')})}
+  else if(/حلل|حلّل/.test(q)&&/سير/.test(q)){const top=[...jobs].sort((a,b)=>match(b).score-match(a).score)[0],mm=match(top);
+   say('a',`${S.me.cv?'قريت سيرتك.':'هذا تحليل من ملفك، وبيصير أدق لو رفعت سيرتك.'}<br><b>نقاط قوتك:</b> ${S.me.skills.join('، ')}، ومجالك ${S.me.f}.<br><b>اللي ينقصك لأنسب وظيفة (${top.t}):</b> ${mm.miss.length?mm.miss.join('، '):'ما ينقصك شي واضح'}.<br><b>اقتراحي:</b> دورة «${(S.courses.find(c=>!c.mine&&mm.miss.some(m=>c.t.includes(m.replace(/^ال/,''))))||S.courses.find(c=>!c.mine)||S.courses[0]).t}» ترفع تطابقك، وتقدر تسجّل فيها من هنا.`+courseList())}
+  else if(/دور.*موظف|دورة لموظف|تدريب.*موظف/.test(q)){const c=S.courses.find(c=>q.includes(c.t.split(' ').pop()))||S.courses[1];const n=+((q.match(/\d+/)||[])[0])||10;
    say('a',`أقترح «${c.t}» (${c.mode}، ${c.len}) لفريقك، لعدد ${empN(n)}. أقدر أعدّل الدورة أو العدد لو تبي.`);
    plan('طلب دورة لموظفيك',['أجهز طلب التدريب باسم منشأتك','أرسله لفريق التدريب في التعاونية','أتابع الموافقة وأبلغك'],()=>{addOrgReq('train',c.t,n);say('a','أرسلت الطلب. تتابعه من <a href="#services">خدمات المنشأة</a>.');notify('أرسل الوكيل طلب دورة لموظفيك');if(route==='services'||route==='org')render()},'أوافق وأرسل الطلب')}
   else if(/الاتصال الداخلي|فعّل|فعل لنا/.test(q)&&S.role!=='emp'&&S.role!=='admin'){
