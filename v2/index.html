@@ -701,6 +701,13 @@ mark{background:linear-gradient(transparent 60%,var(--gold-s) 60%);color:var(--g
 @media(max-width:700px){.kpi{padding:14px}.kpi .ki{width:34px;height:34px}}
 #intro .ihead,#intro .icard{display:none}
 #intro{touch-action:none;cursor:default}
+
+/* round 9: title spacing, corner agent button */
+.hero h1{line-height:1.55}
+.hero h1 .nw{white-space:nowrap}
+mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 66%,var(--gold-s) 66%,var(--gold-s) 94%,transparent 94%)}
+.dock.solo,.dock.solo:is(*){left:auto;right:auto;inset-inline-end:16px;transform:none;bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:960px){.dock.solo{left:auto;right:auto;inset-inline-end:14px;transform:none;bottom:calc(14px + env(safe-area-inset-bottom))}.dock.solo .orb{width:54px;height:54px}.dock.solo .orb .ic{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -841,7 +848,7 @@ function landing(){
 <main id="main">
 <section class="hero"><div class="wrap hcol">
  <span class="kicker rv">تعاونية لحلول رأس المال البشري</span>
- <h1 class="rv" style="--d:.06s">شريكك في تطوير <mark>الإنسان</mark> و<mark>المنشأة</mark></h1>
+ <h1 class="rv" style="--d:.06s">شريكك في تطوير<br><span class="nw"><mark>الإنسان</mark> و<mark>المنشأة</mark></span></h1>
  <p class="lead rv" style="--d:.12s">توظيف وتدريب واستشارات واتصال داخلي في مكان واحد، ووكيل ذكي يخلّص لك كل شي بعد موافقتك.</p>
  <div class="agentbox rv" style="--d:.18s">
   <div class="abh"><span class="av">${ic('spark')}</span><div><b>وكيلك في تعاونية</b><small><span class="live"></span>جاهز يشتغل عنك</small></div></div>
