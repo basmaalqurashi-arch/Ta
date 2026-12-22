@@ -66,7 +66,7 @@ input,select,textarea{font:inherit;color:inherit}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--mut);transition:all .2s;min-height:36px}
 button.chip:hover{border-color:var(--gold);color:var(--txt)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:99px;background:var(--soft2);color:var(--mut);font-size:13px;line-height:1.8}
+.tag{display:inline-flex;align-items:center;white-space:nowrap;gap:4px;padding:2px 10px;border-radius:99px;background:var(--soft2);color:var(--mut);font-size:13px;line-height:1.8}
 .tag.gold{background:var(--gold-s);color:var(--gold-d)}
 .tag.ok{background:var(--ok-s);color:var(--ok)}
 .tag.warn{background:var(--warn-s);color:var(--warn)}
@@ -675,7 +675,7 @@ const S={role:null,saved:new Set(),apps:{2:1},me:{skills:['التوظيف','Exce
  cands:[{n:'ريم الحربي',sk:['التوظيف','Excel'],s:0,sc:82},{n:'خالد الزهراني',sk:['أنظمة العمل','التوظيف','Excel'],s:1,sc:94},{n:'لينا السبيعي',sk:['Excel'],s:0,sc:61},{n:'فهد العنزي',sk:['التوظيف','المقابلات'],s:2,sc:88}],
  news:[{k:'تعميم',d:'الجميع',t:'مواعيد العمل خلال الإجازة',b:'يبدأ الدوام المرن من الأحد القادم.',read:false},{k:'خبر',d:'الموارد البشرية',t:'إطلاق برنامج تعريفي للموظفين الجدد',b:'التسجيل متاح لمدة أسبوع.',read:false},{k:'إعلان',d:'التقنية',t:'تحديث أنظمة البريد',b:'تتوقف الخدمة ساعة يوم الخميس.',read:true}],
  notes:['تمت مراجعة طلبك لوظيفة محلل بيانات','وظيفة جديدة تطابق ملفك بنسبة 91%'],unread:2,
- wiz:{n:1},approved:new Set([1]),orgReq:[{k:'train',t:'دورة أساسيات الموارد البشرية لـ ١٢ موظف',st:'مقبول',d:'١٨ ديسمبر'}]};
+ wiz:{n:1},approved:new Set([1]),orgReq:[{k:'train',t:'دورة أساسيات الموارد البشرية لـ ١٢ موظفًا',st:'مقبول',d:'١٨ ديسمبر'}]};
 const ROLECARDS=[
  {k:'ind',i:'user',t:'باحث عن فرصة',go:'كباحث عن فرصة',d:'وكيلك يلقى الوظائف اللي تناسبك، ويقول لك ليش، ويقدّم عنك بعد موافقتك.',pts:['ترشيحات مفسّرة بنسبة تطابق','تقديم بنقرة أو عن طريق الوكيل','متابعة كل طلب لين العرض'],st:['+١٢٠','فرصة متاحة']},
  {k:'org',i:'building',t:'منشأة أو جهة',go:'كمنشأة',d:'كل خدمات التعاونية لمنشأتك: توظيف وتدريب واتصال داخلي واستشارات، ووكيل يتابعها عنك.',pts:['تطرح فرص وظيفية ويستقبل وكيلك الطلبات','تطلب دورات تدريبية لموظفيك','تفعّل الاتصال الداخلي وتطلب الاستشارات'],st:['٦ أيام','متوسط التوظيف']},
@@ -689,13 +689,14 @@ const advisors=['أ. هند المالكي','أ. فهد القرني'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>n.toLocaleString('ar-SA');
+const empN=n=>n===1?'موظف واحد':n===2?'موظفَين':n<=10?nf(n)+' موظفين':nf(n)+' موظفًا';
 const reqN=n=>n===1?'طلب جديد':n===2?'طلبين جديدين':n<=10?nf(n)+' طلبات جديدة':nf(n)+' طلب جديد';
 const sar=([a,b])=>`${nf(a)} – ${nf(b)} ر.س`;
 const initials=s=>s.trim()[0];
 const ini=n=>n.split(' ').pop().replace(/^ال/,'')[0];
 const yrs=n=>n===1?'سنة':n===2?'سنتين':nf(n)+' سنوات';
 let tt;function toast(m,i='check'){const t=$('#toast');t.innerHTML=ic(i)+esc(m);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
-function notify(m){S.notes.unshift(m);S.unread++;toast(m,'bell');const b=$('#nb');if(b){b.textContent=S.unread;b.hidden=false}}
+function notify(m){S.notes.unshift(m);S.unread++;toast(m,'bell');const b=$('#nb');if(b){b.textContent=nf(S.unread);b.hidden=false}}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* explainable matching */
@@ -857,7 +858,7 @@ function shell(inner){
    <a class="brand mob-brand" href="#${m[0][0]}"><img src="${MARK}" alt="">تعاونية</a>
    <form class="gsearch" data-f="gs" role="search">${ic('search','sm')}<label class="sr" for="gq">بحث موحد</label><input id="gq" name="q" placeholder="ابحث في الوظائف والاستشارات والدورات"><kbd>/</kbd></form>
    <div class="acts" style="position:relative">
-    <button class="iconbtn" data-a="notes" aria-label="الإشعارات" aria-expanded="false" aria-controls="pop">${ic('bell')}<span class="dotbadge" id="nb" ${S.unread?'':'hidden'}>${S.unread}</span></button>
+    <button class="iconbtn" data-a="notes" aria-label="الإشعارات" aria-expanded="false" aria-controls="pop">${ic('bell')}<span class="dotbadge" id="nb" ${S.unread?'':'hidden'}>${nf(S.unread)}</span></button>
     <button class="iconbtn" data-a="logout" aria-label="تسجيل الخروج" style="display:none" id="mlo">${ic('out','flip')}</button>
     <div class="pop" id="pop" role="region" aria-label="الإشعارات"></div>
    </div>
@@ -893,7 +894,7 @@ function oreqForm(k){const o=OSVC.find(x=>x.k===k);
   comm:`<div class="g g2" style="gap:0 12px"><div class="field"><label for="of1">عدد الموظفين</label><input class="inp" id="of1" name="b" type="number" min="1" value="40" required></div><div class="field"><label for="of2">بداية التفعيل</label><select class="inp" id="of2" name="c"><option>فورًا</option><option>بداية الشهر القادم</option></select></div></div><div class="field"><label for="of3">الأقسام</label><input class="inp" id="of3" name="a" value="الموارد البشرية، المالية، التقنية"></div>`,
   consult:`<div class="field"><label for="of1">نوع الاستشارة</label><select class="inp" id="of1" name="a"><option>سياسات ولوائح الموارد البشرية</option><option>مراجعة الهيكل التنظيمي</option></select></div><div class="field"><label for="of2">وش تحتاجون بالضبط؟</label><textarea class="inp" id="of2" name="c" placeholder="اختياري"></textarea></div>`}[k];
  modal(`<h2>${o.t}</h2><p>${o.d}</p><form data-f="oreq" data-k="${k}" style="margin-top:16px">${F}<div class="row" style="margin-top:8px"><button type="button" class="btn btn-ghost" data-a="mclose">إلغاء</button><button class="btn btn-pri">أرسل الطلب</button></div></form>`)}
-function addOrgReq(k,a,b){const t=k==='train'?`${a} لـ ${nf(+b||10)} موظف`:k==='comm'?`تفعيل الاتصال الداخلي لـ ${nf(+b||40)} موظف`:`استشارة: ${a}`;S.orgReq.unshift({k,t,st:'قيد المراجعة',d:'اليوم'});return t}
+function addOrgReq(k,a,b){const t=k==='train'?`${/^دورة|^برنامج/.test(a)?a:'دورة '+a} لـ ${empN(+b||10)}`:k==='comm'?`تفعيل الاتصال الداخلي لـ ${empN(+b||40)}`:`استشارة: ${a}`;S.orgReq.unshift({k,t,st:'قيد المراجعة',d:'اليوم'});return t}
 const ph=(t,p,a='')=>`<div class="ph"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div>${a}</div>`;
 const kpi=(i,v,l,d='')=>`<div class="card kpi"><div class="k"><span class="ki">${ic(i)}</span>${d?`<span class="d">${ic('trend','sm')}${d}</span>`:''}</div><b>${v}</b><small>${l}</small></div>`;
 function jobRow(j,cur){const m=match(j);return `<div class="job" role="button" tabindex="0" data-a="open" data-v="${j.id}" ${cur?'aria-current="true"':''}>
@@ -1141,11 +1142,11 @@ function agHandle(q){
   const best=[...jobs].filter(j=>S.apps[j.id]==null).sort((a,b)=>match(b).score-match(a).score)[0];
   const jm=jobs.find(j=>q.includes(j.t));
   if(/دور.*موظف|دورة لموظف|تدريب.*موظف/.test(q)){const c=S.courses.find(c=>q.includes(c.t.split(' ').pop()))||S.courses[1];const n=+((q.match(/\d+/)||[])[0])||10;
-   say('a',`أقترح «${c.t}» (${c.mode}، ${c.len}) لفريقك، لعدد ${nf(n)} موظفين. أقدر أعدّل الدورة أو العدد لو تبي.`);
+   say('a',`أقترح «${c.t}» (${c.mode}، ${c.len}) لفريقك، لعدد ${empN(n)}. أقدر أعدّل الدورة أو العدد لو تبي.`);
    plan('طلب دورة لموظفيك',['أجهز طلب التدريب باسم منشأتك','أرسله لفريق التدريب في التعاونية','أتابع الموافقة وأبلغك'],()=>{addOrgReq('train',c.t,n);say('a','أرسلت الطلب. تتابعه من <a href="#services">خدمات المنشأة</a>.');notify('أرسل الوكيل طلب دورة لموظفيك');if(route==='services'||route==='org')render()},'أوافق وأرسل الطلب')}
   else if(/الاتصال الداخلي|فعّل|فعل لنا/.test(q)&&S.role!=='emp'&&S.role!=='admin'){
    say('a','الاتصال الداخلي يعطي موظفيك التعاميم والأخبار والاستبيانات والفعاليات في مكان واحد، وكل قسم يشوف اللي يخصه.');
-   plan('تفعيل الاتصال الداخلي',['أجهز طلب التفعيل لـ ٤٠ موظف','أضيف أقسام الموارد البشرية والمالية والتقنية','أرسل الطلب لفريق التعاونية'],()=>{addOrgReq('comm','',40);say('a','أرسلت طلب التفعيل. تتابعه من <a href="#services">خدمات المنشأة</a>.');notify('أرسل الوكيل طلب تفعيل الاتصال الداخلي');if(route==='services'||route==='org')render()},'أوافق وأرسل الطلب')}
+   plan('تفعيل الاتصال الداخلي',['أجهز طلب التفعيل لـ ٤٠ موظفًا','أضيف أقسام الموارد البشرية والمالية والتقنية','أرسل الطلب لفريق التعاونية'],()=>{addOrgReq('comm','',40);say('a','أرسلت طلب التفعيل. تتابعه من <a href="#services">خدمات المنشأة</a>.');notify('أرسل الوكيل طلب تفعيل الاتصال الداخلي');if(route==='services'||route==='org')render()},'أوافق وأرسل الطلب')}
   else if(/رتّب|رتب|استقبل|الطلبات الجديدة/.test(q)){const nw=S.cands.filter(c=>c.s===0).sort((a,b)=>b.sc-a.sc);
    if(!nw.length){say('a','ما فيه طلبات جديدة الحين. أبلغك أول ما يوصل طلب.');return}
    say('a',`وصلك ${reqN(nw.length)} على «أخصائي موارد بشرية». رتبتها حسب التطابق:<br>`+nw.map((c,i)=>`${nf(i+1)}. <b>${c.n}</b>: ${nf(c.sc)}٪ (${c.sk.join('، ')})`).join('<br>')+`<br><small style="color:var(--mut)">الترتيب يساعدك، والقرار لك.</small>`);
