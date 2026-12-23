@@ -118,7 +118,7 @@ export default {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-api-key": env.ANTHROPIC_API_KEY,
+        "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), // trim spaces or line breaks from pasting
         "anthropic-version": "2026-10-21",
         "anthropic-beta": "server-side-fallback-2026-07-01",
       },
