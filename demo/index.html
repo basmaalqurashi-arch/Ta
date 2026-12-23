@@ -174,7 +174,7 @@ footer img{width:30px}
       </form>
     </div>
     <div class="chips" id="chips"></div>
-    <p class="status" id="status" role="status">نتصل بخدمة Claude…</p>
+    <p class="status" id="status" role="status">لحظات، نجهّز المساعد…</p>
     <div class="sr" id="live" aria-live="polite"></div>
   </div>
 </section>
@@ -272,7 +272,8 @@ ${SERVICES.map(s=>'- '+s.n+': '+s.d).join('\n')}
 - لو كان السؤال بعيد عن تعاونية وخدماتها، اعتذر بلطف وارجع للخدمات.
 - إذا أراد الزائر التسجيل في الموقع، قل له يضغط زر «سجّل معنا الآن» (أو «سجّلوا منشأتكم الآن» للمنشآت) تحت المحادثة، وأنت تمشي معه خطوة بخطوة. لا تطلب بياناته الشخصية داخل المحادثة.
 - اكتب الأرقام بالأرقام العربية (١٢٣).
-- نص عادي بدون رموز تنسيق مثل النجوم أو العناوين.`;
+- نص عادي بدون رموز تنسيق مثل النجوم أو العناوين.
+- لا تذكر اسم أي نموذج أو شركة ذكاء اصطناعي. أنت «مساعد تعاونية» فقط، ولو سألك أحد عن التقنية قل إنك المساعد الذكي لتعاونية.`;
 
 const S={role:'seeker',turns:[],tin:{seeker:'',org:''},tres:{seeker:null,org:null}};
 let sample=null,ready=false,blocked='',ctl=null,busy=false,tbusy=false;
@@ -298,7 +299,7 @@ async function proxyPost(body,signal){
   }
   return res;
 }
-/* one chat turn: through Claude inside claude.ai, or through the Worker on GitHub */
+/* one chat turn: through the artifact runtime, or through the Worker on GitHub */
 async function chatCall(rules,turns,{signal,onText}){
   if(sample)return sample([{role:'user',content:rules},...turns],{cache:false,signal,onText});
   const res=await proxyPost({kind:'chat',role:S.role,turns},signal);
@@ -336,11 +337,11 @@ function bubble(cls,text){const d=document.createElement('div');d.className='msg
 
 function errText(e){
   const c=e&&e.code;
-  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c))return 'لا يقدر المساعد يستخدم Claude في هذه الصفحة. إذا ظهر لك طلب سماح، فضلًا وافق عليه ثم حدّث الصفحة.';
-  if(c==='rate_limited')return e.reason==='usage_limit'?'وصلت للحد المسموح لك في Claude، وتقدر تحاول بعد قليل.':P('الطلبات كثيرة حاليًا، فضلًا حاول بعد قليل.','الطلبات كثيرة حاليًا، فضلًا حاولوا بعد قليل.');
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c))return 'لا يقدر المساعد يعمل في هذه الصفحة. إذا ظهر لك طلب سماح، فضلًا وافق عليه ثم حدّث الصفحة.';
+  if(c==='rate_limited')return e.reason==='usage_limit'?'وصلت للحد المسموح لك حاليًا، وتقدر تحاول بعد قليل.':P('الطلبات كثيرة حاليًا، فضلًا حاول بعد قليل.','الطلبات كثيرة حاليًا، فضلًا حاولوا بعد قليل.');
   if(c==='proxy_forbidden')return 'هذا الرابط غير مسموح له بالتواصل مع المساعد.';
-  if(c==='proxy_unset')return 'المساعد غير متصل حاليًا، ويشتغل أول ما نربطه مع Claude.';
-  if(c==='session_expired')return 'انتهت جلستك في Claude، فضلًا سجّل دخولك من جديد ثم ارجع للصفحة.';
+  if(c==='proxy_unset')return 'المساعد غير متصل حاليًا، ويشتغل أول ما نكمل ربطه.';
+  if(c==='session_expired')return 'انتهت جلستك، فضلًا سجّل دخولك من جديد ثم ارجع للصفحة.';
   if(c==='refused')return P('المعذرة، ما قدر المساعد يجاوب على هذا. تقدر تكتب سؤالك بصيغة ثانية.','المعذرة، ما قدر المساعد يجاوب على هذا. تقدرون تكتبون سؤالكم بصيغة ثانية.');
   if(c==='invalid_json'||c==='empty_completion')return P('ما وصل الرد بالشكل المطلوب، فضلًا حاول مرة ثانية.','ما وصل الرد بالشكل المطلوب، فضلًا حاولوا مرة ثانية.');
   if(!navigator.onLine)return 'أنت غير متصل بالإنترنت، فضلًا تأكد من الاتصال وحاول مرة ثانية.';
@@ -456,7 +457,7 @@ async function runTool(){
 }
 
 
-/* ---------- sign-up inside the chat (works without Claude; nothing is saved) ---------- */
+/* ---------- sign-up inside the chat (works offline from the AI; nothing is saved) ---------- */
 const CITIES=['الرياض','جدة','مكة المكرمة','المدينة المنورة','الدمام','أبها'];
 const toEn=v=>String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const normPhone=v=>{let p=toEn(v).replace(/[^\d+]/g,'').replace(/(?!^)\+/g,'');
@@ -613,7 +614,7 @@ document.addEventListener('click',e=>{
   }
 });
 addEventListener('offline',()=>{if(!blocked)setStatus('أنت غير متصل بالإنترنت حاليًا.')});
-addEventListener('online',()=>{if(!blocked&&ready)setStatus('<b>●</b> المساعد جاهز، ويرد عليك Claude.')});
+addEventListener('online',()=>{if(!blocked&&ready)setStatus('<b>●</b> المساعد جاهز لخدمتك.')});
 
 /* keep the conversation if the page reloads after an update */
 const hot=window.claude&&window.claude.hot;
@@ -632,17 +633,17 @@ function start(d){
 }
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 
-/* connect to Claude */
+/* connect the assistant */
 if(!window.claude||!window.claude.use){
-  if(PROXY_URL){ready=true;setStatus(navigator.onLine?'<b>●</b> المساعد جاهز، ويرد عليك Claude.':'أنت غير متصل بالإنترنت حاليًا.');refreshControls()}
-  else block('المساعد غير متصل حاليًا، ويشتغل أول ما نربطه مع Claude.');
+  if(PROXY_URL){ready=true;setStatus(navigator.onLine?'<b>●</b> المساعد جاهز لخدمتك.':'أنت غير متصل بالإنترنت حاليًا.');refreshControls()}
+  else block('المساعد غير متصل حاليًا، ويشتغل أول ما نكمل ربطه.');
 }else{
   window.claude.use('sample').then(s=>{
-    if(!s){block('المساعد لا يعمل هنا. فضلًا افتح الصفحة من Claude وأنت مسجّل دخولك.');return}
+    if(!s){block('المساعد لا يعمل هنا حاليًا. فضلًا افتح رابط الصفحة الأصلي.');return}
     sample=s;ready=true;
-    setStatus(navigator.onLine?'<b>●</b> المساعد جاهز، ويرد عليك Claude.':'أنت غير متصل بالإنترنت حاليًا.');
+    setStatus(navigator.onLine?'<b>●</b> المساعد جاهز لخدمتك.':'أنت غير متصل بالإنترنت حاليًا.');
     refreshControls();
-  },()=>block('المساعد لا يعمل هنا. فضلًا افتح الصفحة من Claude وأنت مسجّل دخولك.'));
+  },()=>block('المساعد لا يعمل هنا حاليًا. فضلًا افتح رابط الصفحة الأصلي.'));
 }
 }
 </script>
