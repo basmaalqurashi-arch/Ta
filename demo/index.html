@@ -288,10 +288,10 @@ function pickJSON(t){
 async function proxyPost(body,signal){
   let res;
   try{res=await fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal})}
-  catch(e){throw {code:e&&e.name==='AbortError'?'cancelled':'upstream_error'}}
+  catch(e){throw {code:e&&e.name==='AbortError'?'cancelled':'upstream_error',info:'network'}}
   if(!res.ok){
-    let err='';try{err=(await res.json()).error||''}catch(_){}
-    throw {code:res.status===429?'rate_limited':res.status===403?'proxy_forbidden':err==='not_configured'?'proxy_unset':'upstream_error'};
+    let d={};try{d=await res.json()}catch(_){}
+    throw {code:res.status===429?'rate_limited':res.status===403?'proxy_forbidden':d.error==='not_configured'?'proxy_unset':'upstream_error',info:res.status+(d.status?'/'+d.status:'')+(d.detail?' '+d.detail:'')};
   }
   return res;
 }
@@ -341,7 +341,7 @@ function errText(e){
   if(c==='refused')return 'المساعد ما قدر يرد على هذا. جرّب تكتبه بطريقة ثانية.';
   if(c==='invalid_json'||c==='empty_completion')return 'ما طلع الرد مثل ما نبي. جرّب مرة ثانية.';
   if(!navigator.onLine)return 'أنت غير متصل بالإنترنت. تأكد من الاتصال وجرّب مرة ثانية.';
-  return 'صار خطأ في الاتصال. جرّب مرة ثانية.';
+  return 'صار خطأ في الاتصال. جرّب مرة ثانية.'+(e&&e.info&&/[?&]debug/.test(location.search)?' ['+e.info+']':'');
 }
 const hardBlock=e=>['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e&&e.code);
 

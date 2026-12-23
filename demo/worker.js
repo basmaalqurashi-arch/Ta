@@ -126,9 +126,12 @@ export default {
     });
 
     if (!upstream.ok) {
-      console.log("Claude API error", upstream.status, await upstream.text()); // shows in the Worker's live logs
+      const detail = (await upstream.text()).slice(0, 400);
+      console.log("Claude API error", upstream.status, detail); // shows in the Worker's live logs
       const busy = upstream.status === 429 || upstream.status === 529;
-      return json({ error: busy ? "rate_limited" : "upstream_error", status: upstream.status }, busy ? 429 : 502, cors);
+      let msg = "";
+      try { const e = JSON.parse(detail).error || {}; msg = String(e.type || "") + ": " + String(e.message || ""); } catch {}
+      return json({ error: busy ? "rate_limited" : "upstream_error", status: upstream.status, detail: msg.slice(0, 300) }, busy ? 429 : 502, cors);
     }
     if (kind === "chat") {
       return new Response(upstream.body, { headers: { ...cors, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" } });
