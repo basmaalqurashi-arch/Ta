@@ -274,7 +274,7 @@ ${SERVICES.map(s=>'- '+s.n+': '+s.d).join('\n')}
 const S={role:'seeker',turns:[],tin:{seeker:'',org:''},tres:{seeker:null,org:null}};
 let sample=null,ready=false,blocked='',ctl=null,busy=false,tbusy=false;
 /* GitHub version: the address of the Cloudflare Worker that holds the API key. Empty means not connected yet. */
-const PROXY_URL='__PROXY__'.startsWith('__')?'':'__PROXY__';
+const PROXY_URL='https://taagent.basma-alqurashi.workers.dev'.startsWith('__')?'':'https://taagent.basma-alqurashi.workers.dev';
 
 /* parse a JSON value out of a reply, like sample.json does */
 function pickJSON(t){
