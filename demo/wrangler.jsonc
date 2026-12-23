@@ -1,5 +1,6 @@
 // Cloudflare Workers Builds reads this file from the "demo" folder (root directory: demo).
 // The name must match the Worker in the dashboard.
+// Deploys automatically when this folder changes on main.
 {
   "name": "taagent",
   "main": "worker.js",
